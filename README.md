@@ -4,7 +4,7 @@ Integrantes:
 
 -Klinsman Huillca Montufar (Klins18)
 
--Bruno Dayer Ramos Peralta
+-Bruno Dayer Ramos Peralta (brunoramosperalta)
 
 -Carlos Manuel Aguilar Vilca
 
