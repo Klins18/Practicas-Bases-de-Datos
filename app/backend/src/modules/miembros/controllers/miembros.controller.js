@@ -1,7 +1,8 @@
 const {
   listarMiembros,
   insertarMiembro,
-  actualizarMiembro: modificarMiembro
+  actualizarMiembro: modificarMiembro,
+  eliminarMiembro: borrarMiembro
 } = require("../queries/miembros.queries");
 const { validarDatosMiembro } = require("../services/miembros.service");
 
@@ -56,4 +57,34 @@ async function actualizarMiembro(req, res) {
   }
 }
 
-module.exports = { obtenerMiembros, crearMiembro, actualizarMiembro };
+async function eliminarMiembro(req, res) {
+  if (!/^[1-9]\d*$/.test(req.params.id)) {
+    return res.status(400).json({ error: "El id debe ser un entero positivo." });
+  }
+
+  try {
+    const miembro = await borrarMiembro(req.params.id);
+
+    if (!miembro) {
+      return res.status(404).json({ error: "No existe un miembro con ese id." });
+    }
+
+    res.status(200).json({ mensaje: "Miembro eliminado.", miembro });
+  } catch (error) {
+    if (error.code === "23503") {
+      return res.status(409).json({
+        error: "No se puede eliminar el miembro porque tiene registros relacionados."
+      });
+    }
+
+    console.error("No se pudo eliminar el miembro:", error);
+    res.status(500).json({ error: "No se pudo eliminar el miembro." });
+  }
+}
+
+module.exports = {
+  obtenerMiembros,
+  crearMiembro,
+  actualizarMiembro,
+  eliminarMiembro
+};

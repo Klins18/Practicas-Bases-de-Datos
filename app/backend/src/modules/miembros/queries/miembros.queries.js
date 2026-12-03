@@ -33,4 +33,20 @@ async function actualizarMiembro(id, { nombres, apellidos, telefono, correo }) {
   return resultado.rows[0] || null;
 }
 
-module.exports = { listarMiembros, insertarMiembro, actualizarMiembro };
+async function eliminarMiembro(id) {
+  const resultado = await database.query(
+    `DELETE FROM miembro
+     WHERE id_miembro = $1
+     RETURNING id_miembro, nombres, apellidos, telefono, correo, fecha_registro`,
+    [id]
+  );
+
+  return resultado.rows[0] || null;
+}
+
+module.exports = {
+  listarMiembros,
+  insertarMiembro,
+  actualizarMiembro,
+  eliminarMiembro
+};
