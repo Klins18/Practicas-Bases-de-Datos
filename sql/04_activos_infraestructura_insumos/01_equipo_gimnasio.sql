@@ -6,5 +6,6 @@ CREATE TABLE equipo_gimnasio (
     id_area BIGINT NOT NULL,
 
     CONSTRAINT fk_equipo_gimnasio_area FOREIGN KEY (id_area)
-        REFERENCES area_gimnasio (id_area)
+        REFERENCES area_gimnasio (id_area),
+    CONSTRAINT ck_equipo_gimnasio_estado CHECK (estado_operativo IN ('Operativo', 'Mantenimiento'))
 );
