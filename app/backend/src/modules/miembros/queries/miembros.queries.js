@@ -21,4 +21,16 @@ async function insertarMiembro({ nombres, apellidos, telefono, correo }) {
   return resultado.rows[0];
 }
 
-module.exports = { listarMiembros, insertarMiembro };
+async function actualizarMiembro(id, { nombres, apellidos, telefono, correo }) {
+  const resultado = await database.query(
+    `UPDATE miembro
+     SET nombres = $1, apellidos = $2, telefono = $3, correo = $4
+     WHERE id_miembro = $5
+     RETURNING id_miembro, nombres, apellidos, telefono, correo, fecha_registro`,
+    [nombres, apellidos, telefono, correo, id]
+  );
+
+  return resultado.rows[0] || null;
+}
+
+module.exports = { listarMiembros, insertarMiembro, actualizarMiembro };
