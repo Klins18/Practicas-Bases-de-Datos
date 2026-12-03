@@ -61,3 +61,7 @@ http://localhost:3000/api/health/database
 ```
 
 Esta ruta hace una consulta `SELECT 1`; no crea ni modifica tablas. Para detener el servidor, presiona `Ctrl+C` en la terminal.
+
+### Primer endpoint
+
+La ruta `GET http://localhost:3000/api/miembros` consulta los registros de la tabla `miembro`. Si la tabla todavía no tiene registros, responde con una lista vacía (`[]`).
