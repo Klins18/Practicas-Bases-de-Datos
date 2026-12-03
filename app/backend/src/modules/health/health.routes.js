@@ -15,7 +15,7 @@ router.get("/database", async (req, res) => {
     await database.query("SELECT 1");
     res.status(200).json({ status: "ok", database: "connected" });
   } catch (error) {
-    console.error("No se pudo conectar con PostgreSQL:", error.message);
+    console.error("No se pudo conectar con PostgreSQL:", error);
     res.status(503).json({
       status: "error",
       database: "disconnected",
