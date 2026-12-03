@@ -5,5 +5,6 @@ CREATE TABLE mantenimiento (
     id_equipo BIGINT NOT NULL,
 
     CONSTRAINT fk_mantenimiento_equipo FOREIGN KEY (id_equipo)
-        REFERENCES equipo_gimnasio (id_equipo)
+        REFERENCES equipo_gimnasio (id_equipo),
+    CONSTRAINT ck_mantenimiento_costo CHECK (costo_servicio >= 0)
 );

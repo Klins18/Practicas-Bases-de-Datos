@@ -10,5 +10,9 @@ CREATE TABLE turno_caja (
 
     CONSTRAINT pk_turno_caja PRIMARY KEY (id_turno),
     CONSTRAINT ck_turno_caja_monto_inicial CHECK (monto_inicial >= 0),
-    CONSTRAINT ck_turno_caja_monto_final CHECK (monto_final IS NULL OR monto_final >= 0)
+    CONSTRAINT ck_turno_caja_monto_final CHECK (monto_final IS NULL OR monto_final >= 0),
+    CONSTRAINT ck_turno_caja_cierre_completo CHECK (
+        (hora_cierre IS NULL AND monto_final IS NULL)
+        OR (hora_cierre IS NOT NULL AND monto_final IS NOT NULL)
+    )
 );
