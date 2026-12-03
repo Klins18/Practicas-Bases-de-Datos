@@ -10,6 +10,17 @@ async function listarMiembros() {
   return resultado.rows;
 }
 
+async function buscarMiembroPorId(id) {
+  const resultado = await database.query(
+    `SELECT id_miembro, nombres, apellidos, telefono, correo, fecha_registro
+     FROM miembro
+     WHERE id_miembro = $1`,
+    [id]
+  );
+
+  return resultado.rows[0] || null;
+}
+
 async function insertarMiembro({ nombres, apellidos, telefono, correo }) {
   const resultado = await database.query(
     `INSERT INTO miembro (nombres, apellidos, telefono, correo)
@@ -46,6 +57,7 @@ async function eliminarMiembro(id) {
 
 module.exports = {
   listarMiembros,
+  buscarMiembroPorId,
   insertarMiembro,
   actualizarMiembro,
   eliminarMiembro

@@ -64,7 +64,7 @@ Esta ruta hace una consulta `SELECT 1`; no crea ni modifica tablas. Para detener
 
 ### Primer endpoint
 
-La ruta `GET http://localhost:3000/api/miembros` consulta los registros de la tabla `miembro`. Si la tabla todavía no tiene registros, responde con una lista vacía (`[]`).
+La ruta `GET http://localhost:3000/api/miembros` consulta todos los registros de la tabla `miembro`. Para consultar uno, envía `GET` a `http://localhost:3000/api/miembros/{id}`. La consulta individual responde `404` si el miembro no existe.
 
 Para registrar un miembro, envía una petición `POST` a `http://localhost:3000/api/miembros` con estos campos JSON obligatorios:
 

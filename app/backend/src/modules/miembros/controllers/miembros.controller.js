@@ -1,10 +1,14 @@
 const {
   listarMiembros,
+  buscarMiembroPorId,
   insertarMiembro,
   actualizarMiembro: modificarMiembro,
   eliminarMiembro: borrarMiembro
 } = require("../queries/miembros.queries");
-const { validarDatosMiembro } = require("../services/miembros.service");
+const {
+  validarDatosMiembro,
+  validarIdMiembro
+} = require("../services/miembros.service");
 
 async function obtenerMiembros(req, res) {
   try {
@@ -13,6 +17,25 @@ async function obtenerMiembros(req, res) {
   } catch (error) {
     console.error("No se pudieron obtener los miembros:", error);
     res.status(500).json({ error: "No se pudieron obtener los miembros." });
+  }
+}
+
+async function obtenerMiembroPorId(req, res) {
+  if (!validarIdMiembro(req.params.id)) {
+    return res.status(400).json({ error: "El id debe ser un entero positivo." });
+  }
+
+  try {
+    const miembro = await buscarMiembroPorId(req.params.id);
+
+    if (!miembro) {
+      return res.status(404).json({ error: "No existe un miembro con ese id." });
+    }
+
+    res.status(200).json(miembro);
+  } catch (error) {
+    console.error("No se pudo obtener el miembro:", error);
+    res.status(500).json({ error: "No se pudo obtener el miembro." });
   }
 }
 
@@ -33,7 +56,7 @@ async function crearMiembro(req, res) {
 }
 
 async function actualizarMiembro(req, res) {
-  if (!/^[1-9]\d*$/.test(req.params.id)) {
+  if (!validarIdMiembro(req.params.id)) {
     return res.status(400).json({ error: "El id debe ser un entero positivo." });
   }
 
@@ -58,7 +81,7 @@ async function actualizarMiembro(req, res) {
 }
 
 async function eliminarMiembro(req, res) {
-  if (!/^[1-9]\d*$/.test(req.params.id)) {
+  if (!validarIdMiembro(req.params.id)) {
     return res.status(400).json({ error: "El id debe ser un entero positivo." });
   }
 
@@ -84,6 +107,7 @@ async function eliminarMiembro(req, res) {
 
 module.exports = {
   obtenerMiembros,
+  obtenerMiembroPorId,
   crearMiembro,
   actualizarMiembro,
   eliminarMiembro

@@ -33,4 +33,8 @@ function validarDatosMiembro(cuerpo) {
   return { datos };
 }
 
-module.exports = { validarDatosMiembro };
+function validarIdMiembro(id) {
+  return /^[1-9]\d*$/.test(id);
+}
+
+module.exports = { validarDatosMiembro, validarIdMiembro };

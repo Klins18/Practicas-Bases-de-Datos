@@ -1,6 +1,7 @@
 const express = require("express");
 const {
   obtenerMiembros,
+  obtenerMiembroPorId,
   crearMiembro,
   actualizarMiembro,
   eliminarMiembro
@@ -9,6 +10,7 @@ const {
 const router = express.Router();
 
 router.get("/", obtenerMiembros);
+router.get("/:id", obtenerMiembroPorId);
 router.post("/", crearMiembro);
 router.put("/:id", actualizarMiembro);
 router.delete("/:id", eliminarMiembro);
