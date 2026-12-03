@@ -6,5 +6,7 @@ CREATE TABLE reposicion (
     id_insumo BIGINT NOT NULL,
 
     CONSTRAINT fk_reposicion_insumo FOREIGN KEY (id_insumo)
-        REFERENCES insumo_interno (id_insumo)
+        REFERENCES insumo_interno (id_insumo),
+    CONSTRAINT ck_reposicion_cantidad CHECK (cantidad_recibida > 0),
+    CONSTRAINT ck_reposicion_costo CHECK (costo_total >= 0)
 );
