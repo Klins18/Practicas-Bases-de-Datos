@@ -3,5 +3,8 @@ CREATE TABLE reposicion (
     fecha_reposicion DATE NOT NULL DEFAULT CURRENT_DATE,
     cantidad_recibida INTEGER NOT NULL,
     costo_total NUMERIC(10, 2) NOT NULL,
-    id_insumo BIGINT NOT NULL
+    id_insumo BIGINT NOT NULL,
+
+    CONSTRAINT fk_reposicion_insumo FOREIGN KEY (id_insumo)
+        REFERENCES insumo_interno (id_insumo)
 );
