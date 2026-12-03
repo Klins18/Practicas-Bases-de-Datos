@@ -10,6 +10,7 @@ CREATE TABLE suscripcion (
 
     CONSTRAINT pk_suscripcion PRIMARY KEY (id_suscripcion),
     CONSTRAINT ck_suscripcion_fechas CHECK (fecha_vencimiento >= fecha_inicio),
+    CONSTRAINT ck_suscripcion_estado CHECK (estado IN ('ACTIVA', 'VENCIDA', 'CANCELADA', 'SUSPENDIDA')),
     CONSTRAINT fk_suscripcion_miembro FOREIGN KEY (id_miembro)
         REFERENCES miembro (id_miembro),
     CONSTRAINT fk_suscripcion_plan FOREIGN KEY (id_plan)
