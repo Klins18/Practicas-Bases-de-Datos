@@ -7,5 +7,7 @@ CREATE TABLE contrato_laboral (
   id_empleado BIGINT NOT NULL,
 
   CONSTRAINT fk_contrato_laboral_empleado FOREIGN KEY (id_empleado)
-    REFERENCES empleado (id_empleado)
+    REFERENCES empleado (id_empleado),
+  CONSTRAINT ck_contrato_laboral_salario CHECK (salario_base > 0),
+  CONSTRAINT ck_contrato_laboral_fechas CHECK (fecha_fin IS NULL OR fecha_fin >= fecha_inicio)
 );

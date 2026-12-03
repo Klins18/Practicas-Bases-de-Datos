@@ -15,5 +15,6 @@ CREATE TABLE sesion_clase (
 		REFERENCES empleado (id_empleado),
 	CONSTRAINT fk_sesion_clase_area FOREIGN KEY (id_area)
 		REFERENCES area_gimnasio (id_area),
-	CONSTRAINT ck_sesion_clase_estado CHECK( estado IN ('PROGRAMADA', 'FINALIZADA', 'CANCELADA'))
+	CONSTRAINT ck_sesion_clase_estado CHECK( estado IN ('PROGRAMADA', 'FINALIZADA', 'CANCELADA')),
+	CONSTRAINT ck_sesion_clase_horas CHECK (hora_fin > hora_inicio)
 );

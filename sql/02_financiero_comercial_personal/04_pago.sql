@@ -11,6 +11,7 @@ CREATE TABLE pago (
     CONSTRAINT pk_pago PRIMARY KEY (id_pago),
     CONSTRAINT uq_pago_suscripcion UNIQUE (id_suscripcion),
     CONSTRAINT ck_pago_monto CHECK (monto > 0),
+    CONSTRAINT ck_pago_metodo_no_vacio CHECK (BTRIM(metodo_pago) <> ''),
     CONSTRAINT fk_pago_suscripcion FOREIGN KEY (id_suscripcion)
         REFERENCES suscripcion (id_suscripcion),
     CONSTRAINT fk_pago_turno_caja FOREIGN KEY (id_turno)
