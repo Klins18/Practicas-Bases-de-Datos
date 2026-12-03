@@ -4,9 +4,12 @@
   "private": true,
   "description": "API para el sistema de gestión del gimnasio UCSP",
   "main": "src/server.js",
+  "engines": {
+    "node": ">=22.9.0"
+  },
   "scripts": {
-    "start": "node src/server.js",
-    "dev": "node --watch src/server.js"
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "dev": "node --env-file-if-exists=.env --watch src/server.js"
   },
   "dependencies": {
     "express": "^5.1.0",
