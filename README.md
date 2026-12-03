@@ -14,9 +14,10 @@ Integrantes:
 
 ## Iniciar el backend
 
-### Requisitos:
+### Requisitos
 
 - Node.js y npm instalados.
+- Node.js 22.9.0 o posterior.
 
 ### Instalar dependencias
 
@@ -27,7 +28,17 @@ cd app/backend
 npm install
 ```
 
-Este comando instala las dependencias del backend. Si es la primera instalacion, tambien genera lo que es `package-lock.json`.
+Este comando instala las dependencias del backend. Si es la primera instalación, también genera `package-lock.json`.
+
+### Configurar PostgreSQL
+
+Desde `app/backend`, copia la plantilla de variables locales y edita `.env` con los datos de tu instalación de PostgreSQL:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Configura `DB_NAME`, `DB_USER` y `DB_PASSWORD`. El archivo `.env` es local y no se sube al repositorio.
 
 ### Iniciar la API
 
@@ -37,10 +48,16 @@ En la misma carpeta (`app/backend`), ejecuta:
 npm run dev
 ```
 
-Cuando aparezca `API disponible en http://localhost:3000`, abre en el navegador:
+Cuando aparezca `API disponible en http://localhost:3000`, comprueba primero que la API responde:
 
 ```text
 http://localhost:3000/api/health
 ```
 
-La respuesta confirma que la API está activa. Por ahora, PostgreSQL todavía no está conectado. Para detener el servidor, presiona `Ctrl+C` en la terminal.
+La respuesta confirma que la API está activa. Para comprobar la conexión con PostgreSQL, abre:
+
+```text
+http://localhost:3000/api/health/database
+```
+
+Esta ruta hace una consulta `SELECT 1`; no crea ni modifica tablas. Para detener el servidor, presiona `Ctrl+C` en la terminal.
