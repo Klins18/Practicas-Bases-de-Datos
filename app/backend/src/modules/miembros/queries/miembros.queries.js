@@ -10,4 +10,15 @@ async function listarMiembros() {
   return resultado.rows;
 }
 
-module.exports = { listarMiembros };
+async function insertarMiembro({ nombres, apellidos, telefono, correo }) {
+  const resultado = await database.query(
+    `INSERT INTO miembro (nombres, apellidos, telefono, correo)
+     VALUES ($1, $2, $3, $4)
+     RETURNING id_miembro, nombres, apellidos, telefono, correo, fecha_registro`,
+    [nombres, apellidos, telefono, correo]
+  );
+
+  return resultado.rows[0];
+}
+
+module.exports = { listarMiembros, insertarMiembro };

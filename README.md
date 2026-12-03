@@ -65,3 +65,16 @@ Esta ruta hace una consulta `SELECT 1`; no crea ni modifica tablas. Para detener
 ### Primer endpoint
 
 La ruta `GET http://localhost:3000/api/miembros` consulta los registros de la tabla `miembro`. Si la tabla todavía no tiene registros, responde con una lista vacía (`[]`).
+
+Para registrar un miembro, envía una petición `POST` a `http://localhost:3000/api/miembros` con estos campos JSON obligatorios:
+
+```json
+{
+  "nombres": "Ana",
+  "apellidos": "Pérez",
+  "telefono": "999999999",
+  "correo": "ana@example.com"
+}
+```
+
+PostgreSQL genera `id_miembro` y `fecha_registro` automáticamente.
