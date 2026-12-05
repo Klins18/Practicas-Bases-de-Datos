@@ -82,3 +82,10 @@ PostgreSQL genera `id_miembro` y `fecha_registro` automáticamente.
 Para reemplazar los datos editables de un miembro, envía `PUT` a `http://localhost:3000/api/miembros/{id}` con el mismo objeto JSON. La respuesta es `404` si no existe ese id.
 
 Para eliminarlo, envía `DELETE` a `http://localhost:3000/api/miembros/{id}`. Si el miembro tiene registros relacionados, la API responde `409` y conserva esos datos.
+
+### Asistencias
+
+- `GET /api/asistencias` lista las asistencias junto con el nombre del miembro.
+- `GET /api/asistencias/{id}` consulta una asistencia.
+- `POST /api/asistencias` registra la entrada; `hora_salida` puede enviarse como `null`.
+- `PATCH /api/asistencias/{id}/salida` registra la hora local de salida. Solo cierra una asistencia abierta; responde `409` si ya fue cerrada.

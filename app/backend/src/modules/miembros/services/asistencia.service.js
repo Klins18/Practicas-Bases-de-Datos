@@ -59,4 +59,15 @@ function validarDatosAsistencia(cuerpo) {
   };
 }
 
-module.exports = { validarDatosAsistencia };
+function validarIdAsistencia(id) {
+  const idTexto = String(id);
+
+  if (!/^[1-9]\d*$/.test(idTexto)) {
+    return false;
+  }
+
+  const idNumero = Number(idTexto);
+  return Number.isSafeInteger(idNumero) && idNumero <= MAX_ID_INT;
+}
+
+module.exports = { validarDatosAsistencia, validarIdAsistencia };

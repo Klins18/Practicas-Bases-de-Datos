@@ -1,8 +1,13 @@
 const{
     listarAsistencias,
-    insertarAsistencia
+    buscarAsistenciaPorId,
+    insertarAsistencia,
+    registrarSalida: guardarSalida
 } = require("../queries/asistencia.queries");
-const { validarDatosAsistencia } = require("../services/asistencia.service");
+const {
+    validarDatosAsistencia,
+    validarIdAsistencia
+} = require("../services/asistencia.service");
 
 async function obtenerAsistencias(req, res) {
   try {
@@ -12,6 +17,25 @@ async function obtenerAsistencias(req, res) {
     console.error("No se pudieron obtener las asistencias:", error);
     res.status(500).json({ error: "No se pudieron obtener las asistencias." });
   }
+}
+
+async function obtenerAsistenciaPorId(req, res) {
+    if (!validarIdAsistencia(req.params.id)) {
+        return res.status(400).json({ error: "El id debe ser un entero positivo." });
+    }
+
+    try {
+        const asistencia = await buscarAsistenciaPorId(req.params.id);
+
+        if (!asistencia) {
+            return res.status(404).json({ error: "No existe una asistencia con ese id." });
+        }
+
+        return res.status(200).json(asistencia);
+    } catch (error) {
+        console.error("No se pudo obtener la asistencia:", error);
+        return res.status(500).json({ error: "No se pudo obtener la asistencia." });
+    }
 }
 
 async function crearAsistencia(req, res) {
@@ -36,4 +60,34 @@ async function crearAsistencia(req, res) {
     }
 }
 
-module.exports = { obtenerAsistencias, crearAsistencia };
+async function cerrarAsistencia(req, res) {
+    if (!validarIdAsistencia(req.params.id)) {
+        return res.status(400).json({ error: "El id debe ser un entero positivo." });
+    }
+
+    try {
+        const asistencia = await guardarSalida(req.params.id);
+
+        if (asistencia) {
+            return res.status(200).json(asistencia);
+        }
+
+        const asistenciaExistente = await buscarAsistenciaPorId(req.params.id);
+
+        if (!asistenciaExistente) {
+            return res.status(404).json({ error: "No existe una asistencia con ese id." });
+        }
+
+        return res.status(409).json({ error: "La asistencia ya tiene una hora de salida registrada." });
+    } catch (error) {
+        console.error("No se pudo registrar la salida:", error);
+        return res.status(500).json({ error: "No se pudo registrar la salida." });
+    }
+}
+
+module.exports = {
+    obtenerAsistencias,
+    obtenerAsistenciaPorId,
+    crearAsistencia,
+    cerrarAsistencia
+};
