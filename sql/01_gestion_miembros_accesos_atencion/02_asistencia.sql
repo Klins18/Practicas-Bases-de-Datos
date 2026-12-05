@@ -9,3 +9,7 @@ CREATE TABLE asistencia (
     CONSTRAINT fk_asistencia_miembro FOREIGN KEY (id_miembro)
         REFERENCES miembro (id_miembro)
 );
+
+CREATE UNIQUE INDEX IF NOT EXISTS uq_asistencia_miembro_abierta
+    ON asistencia (id_miembro)
+    WHERE hora_salida IS NULL;

@@ -89,3 +89,4 @@ Para eliminarlo, envía `DELETE` a `http://localhost:3000/api/miembros/{id}`. Si
 - `GET /api/asistencias/{id}` consulta una asistencia.
 - `POST /api/asistencias` registra la entrada; `hora_salida` puede enviarse como `null`.
 - `PATCH /api/asistencias/{id}/salida` registra la hora local de salida. Solo cierra una asistencia abierta; responde `409` si ya fue cerrada.
+- La base permite una sola asistencia abierta por miembro; si intenta crear otra antes de registrar la salida, la API responde `409`.

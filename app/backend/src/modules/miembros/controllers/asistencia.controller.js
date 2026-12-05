@@ -49,6 +49,12 @@ async function crearAsistencia(req, res) {
         const asistencia = await insertarAsistencia(validacion.datos);
         return res.status(201).json(asistencia);
     } catch (error) {
+        if (error.code === "23505" && error.constraint === "uq_asistencia_miembro_abierta") {
+            return res.status(409).json({
+                error: "El miembro ya tiene una asistencia abierta. Registra su salida antes de crear otra."
+            });
+        }
+
         if (error.code === "23503") {
             return res.status(404).json({
                 error: "No existe un miembro con el id_miembro enviado."
