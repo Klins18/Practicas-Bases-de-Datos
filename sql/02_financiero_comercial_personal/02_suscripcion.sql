@@ -1,12 +1,12 @@
 --registra los planes contratados por los miembros
 
 CREATE TABLE suscripcion (
-    id_suscripcion BIGINT GENERATED ALWAYS AS IDENTITY,
+    id_suscripcion INT GENERATED ALWAYS AS IDENTITY,
     fecha_inicio DATE NOT NULL,
     fecha_vencimiento DATE NOT NULL,
     estado VARCHAR(30) NOT NULL,
-    id_miembro BIGINT NOT NULL,
-    id_plan BIGINT NOT NULL,
+    id_miembro INT NOT NULL,
+    id_plan INT NOT NULL,
 
     CONSTRAINT pk_suscripcion PRIMARY KEY (id_suscripcion),
     CONSTRAINT ck_suscripcion_fechas CHECK (fecha_vencimiento >= fecha_inicio),

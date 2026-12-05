@@ -1,5 +1,5 @@
 CREATE TABLE clase (
-	id_clase BIGINT GENERATED ALWAYS AS IDENTITY,
+	id_clase INT GENERATED ALWAYS AS IDENTITY,
 	nombre_clase VARCHAR(50) NOT NULL,
 	nivel_dificultad VARCHAR(20),
 

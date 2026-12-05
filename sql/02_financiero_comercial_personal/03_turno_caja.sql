@@ -1,7 +1,7 @@
 --registra la apertura y el cierre de caja
 
 CREATE TABLE turno_caja (
-    id_turno BIGINT GENERATED ALWAYS AS IDENTITY,
+    id_turno INT GENERATED ALWAYS AS IDENTITY,
     fecha_turno DATE NOT NULL,
     hora_apertura TIME NOT NULL,
     monto_inicial NUMERIC(6, 2) NOT NULL,

@@ -1,7 +1,7 @@
 --almacena los datos basicos de cada miembro.
 
 CREATE TABLE miembro (
-    id_miembro BIGINT GENERATED ALWAYS AS IDENTITY,
+    id_miembro INT GENERATED ALWAYS AS IDENTITY,
     nombres VARCHAR(50) NOT NULL,
     apellidos VARCHAR(60) NOT NULL,
     telefono VARCHAR(9) NOT NULL,

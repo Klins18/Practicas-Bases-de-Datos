@@ -1,9 +1,9 @@
 CREATE TABLE detalle_venta (
-  id_detalle BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  id_detalle INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   cantidad INTEGER NOT NULL,
   precio_historico NUMERIC(10,2) NOT NULL,
-  id_venta BIGINT NOT NULL,
-  id_producto BIGINT NOT NULL,
+  id_venta INT NOT NULL,
+  id_producto INT NOT NULL,
 
   CONSTRAINT fk_detalle_venta_venta FOREIGN KEY (id_venta)
     REFERENCES venta (id_venta),

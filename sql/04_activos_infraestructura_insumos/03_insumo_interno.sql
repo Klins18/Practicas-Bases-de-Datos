@@ -1,5 +1,5 @@
 CREATE TABLE insumo_interno (
-    id_insumo BIGSERIAL PRIMARY KEY,
+    id_insumo INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     nombre_insumo VARCHAR(100) NOT NULL,
     stock_actual INTEGER NOT NULL,
     stock_minimo INTEGER NOT NULL,

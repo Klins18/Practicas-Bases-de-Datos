@@ -1,12 +1,12 @@
 --registra el pago de una suscripcion.
 
 CREATE TABLE pago (
-    id_pago BIGINT GENERATED ALWAYS AS IDENTITY,
+    id_pago INT GENERATED ALWAYS AS IDENTITY,
     fecha_pago DATE NOT NULL,
     monto NUMERIC(6, 2) NOT NULL,
     metodo_pago VARCHAR(30) NOT NULL,
-    id_suscripcion BIGINT NOT NULL,
-    id_turno BIGINT NOT NULL,
+    id_suscripcion INT NOT NULL,
+    id_turno INT NOT NULL,
 
     CONSTRAINT pk_pago PRIMARY KEY (id_pago),
     CONSTRAINT uq_pago_suscripcion UNIQUE (id_suscripcion),

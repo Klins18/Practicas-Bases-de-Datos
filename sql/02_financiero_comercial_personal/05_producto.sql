@@ -1,7 +1,7 @@
 --registra los productos disponibles para la venta
 
 CREATE TABLE producto (
-    id_producto BIGINT GENERATED ALWAYS AS IDENTITY,
+    id_producto INT GENERATED ALWAYS AS IDENTITY,
     nombre_producto VARCHAR(60) NOT NULL,
     precio_venta NUMERIC(6, 2) NOT NULL,
     stock_actual INTEGER NOT NULL,

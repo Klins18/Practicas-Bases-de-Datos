@@ -1,12 +1,12 @@
 CREATE TABLE sesion_clase (
-	id_sesion BIGINT GENERATED ALWAYS AS IDENTITY,
+	id_sesion INT GENERATED ALWAYS AS IDENTITY,
 	fecha DATE NOT NULL,
 	hora_inicio TIME NOT NULL,
 	hora_fin TIME NOT NULL,
 	estado VARCHAR(15) NOT NULL,
-	id_horario BIGINT NOT NULL,
-	id_empleado BIGINT NOT NULL,
-	id_area BIGINT NOT NULL,
+	id_horario INT NOT NULL,
+	id_empleado INT NOT NULL,
+	id_area INT NOT NULL,
 
 	CONSTRAINT pk_sesion_clase PRIMARY KEY (id_sesion),
 	CONSTRAINT fk_sesion_clase_horario FOREIGN KEY (id_horario)

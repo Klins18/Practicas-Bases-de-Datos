@@ -1,7 +1,7 @@
 --define los planes que ofrece el gimnasio
 
 CREATE TABLE plan_membresia (
-    id_plan BIGINT GENERATED ALWAYS AS IDENTITY,
+    id_plan INT GENERATED ALWAYS AS IDENTITY,
     nombre_plan VARCHAR(30) NOT NULL,
     precio NUMERIC(6, 2) NOT NULL,
     duracion_dias INTEGER NOT NULL,
