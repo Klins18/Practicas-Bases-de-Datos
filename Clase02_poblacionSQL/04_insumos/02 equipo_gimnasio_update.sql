@@ -1,4 +1,4 @@
---Cambiar el estado de un equipo específico que ya salió de reparación
-UPDATE equipo_gimnasio 
-SET estado_operativo = 'Operativo' 
-WHERE id_equipo = 3;
+--Agregar o cambiar una característica de un equipo sin borrar las demás
+UPDATE equipo_gimnasio
+SET caracteristicas = caracteristicas || '{"velocidad_max_kmh": 24}'
+WHERE id_equipo = 1;
