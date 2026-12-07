@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#141714">
+    <title>UCSP Fitness | Reporte de ventas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar" aria-label="Navegación principal">
+        <a class="brand" href="index.html"><span class="brand-symbol">U<span>.</span></span><span class="brand-copy"><strong>UCSP FITNESS</strong><small>GESTIÓN DE CLUB</small></span></a>
+        <div class="sidebar-label">ESPACIO DE TRABAJO</div>
+        <nav class="nav flex-column app-nav">
+          <a class="nav-link" href="index.html"><span class="nav-icon"><img src="assets/images/icons/inicio.svg" alt=""></span>Inicio</a>
+          <a class="nav-link" href="#miembros"><span class="nav-icon"><img src="assets/images/icons/miembros.svg" alt=""></span>Miembros</a>
+          <a class="nav-link" href="#agenda"><span class="nav-icon"><img src="assets/images/icons/agenda.svg" alt=""></span>Agenda</a>
+          <a class="nav-link active" href="ventas.html"><span class="nav-icon"><img src="assets/images/icons/ventas.svg" alt=""></span>Ventas</a>
+          <a class="nav-link" href="#productos"><span class="nav-icon"><img src="assets/images/icons/productos.svg" alt=""></span>Productos</a>
+          <a class="nav-link" href="#finanzas"><span class="nav-icon"><img src="assets/images/icons/finanzas.svg" alt=""></span>Finanzas</a>
+          <a class="nav-link" href="#activos"><span class="nav-icon"><img src="assets/images/icons/activos.svg" alt=""></span>Activos</a>
+        </nav>
+        <div class="sidebar-bottom"><div class="side-quote"><span>“</span><p>La constancia de hoy<br>construye la fuerza de mañana.</p><small>UCSP FITNESS CLUB</small></div><div class="user-card"><span class="avatar">K</span><span><strong>Klinsman</strong><small>Administrador</small></span><span class="user-more">•••</span></div></div>
+      </aside>
+      <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+      <main class="main-area">
+        <header class="topbar"><button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button><div class="topbar-context"><span class="context-mark">UF</span><span>Gimnasio <b>/</b> Comercial <b>/</b> Reportes</span></div><div class="topbar-right"><span class="local-badge"><i></i> OPERACIÓN LOCAL</span><span class="topbar-avatar">K</span></div></header>
+        <div class="content-wrap report-wrap">
+          <section class="sales-heading"><div><p class="section-kicker">ÁREA COMERCIAL <span> / 02</span></p><h1 class="sales-title">Rendimiento de producto<span>.</span></h1><p class="sales-subtitle">Filtra el periodo y exporta el resumen de ventas en CSV.</p></div><div class="sales-heading-actions"><a class="sales-back" href="ventas.html">Volver al punto de venta</a></div></section>
+          <div id="reportNotice" class="sales-notice" role="status" aria-live="polite" hidden></div>
+          <section class="report-filter-panel">
+            <div class="report-panel-heading"><div><p class="section-kicker">CONFIGURAR CONSULTA</p><h2>Periodo y volumen</h2></div><span class="report-index">REP / 01</span></div>
+            <form id="reportForm" class="report-form">
+              <label class="report-field"><span>DESDE</span><input class="form-control" id="dateFrom" name="desde" type="date" required></label>
+              <label class="report-field"><span>HASTA</span><input class="form-control" id="dateTo" name="hasta" type="date" required></label>
+              <label class="report-field min-field"><span>MÍNIMO DE UNIDADES</span><input class="form-control" id="minQuantity" name="minCantidad" type="number" min="1" step="1" value="1" required></label>
+              <button class="submit-sale report-submit" id="generateReport" type="submit"><span>Generar reporte</span><b></b></button>
+            </form>
+            <p class="report-explainer">Se agrupan los productos por unidades vendidas. El filtro mínimo muestra solo aquellos que alcanzan la cantidad indicada.</p>
+          </section>
+          <section class="report-results" aria-live="polite">
+            <div class="report-results-heading"><div><p class="section-kicker">RESULTADOS</p><h2>Ventas por producto</h2></div><button id="downloadCsv" class="download-csv" type="button" disabled><span class="download-symbol"></span>Descargar CSV</button></div>
+            <div class="report-table-wrap"><table class="report-table"><thead><tr><th>PRODUCTO</th><th>UNIDADES</th><th>INGRESOS</th></tr></thead><tbody id="reportRows"><tr><td class="report-placeholder" colspan="3">Elige un periodo y genera el reporte para ver los resultados.</td></tr></tbody></table></div>
+            <div class="report-summary"><span id="reportCount">Sin consulta todavía</span><span id="reportRange"></span></div>
+          </section>
+          <footer class="footer"><span>HECHO PARA MOVER EL CLUB <b>·</b> UCSP FITNESS</span><span>PROYECTO ACADÉMICO <b>2026</b></span></footer>
+        </div>
+      </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="js/app.js"></script><script src="js/reporte-ventas.js"></script>
+  </body>
+</html>
