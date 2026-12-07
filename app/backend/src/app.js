@@ -6,6 +6,10 @@ const empleadoRoutes = require("./modules/finanzas/routes/empleado.routes");
 const contratoLaboralRoutes = require("./modules/finanzas/routes/contrato_laboral.routes");
 const fichaMedicaRoutes = require("./modules/miembros/routes/ficha_medica.routes");
 const quejaSugerenciaRoutes = require("./modules/miembros/routes/queja_sugerencia.routes");
+const planesRoutes = require("./modules/finanzas/routes/planes.routes");
+const turnosCajaRoutes = require("./modules/finanzas/routes/turnos-caja.routes");
+const suscripcionesRoutes = require("./modules/finanzas/routes/suscripciones.routes");
+const pagosRoutes = require("./modules/finanzas/routes/pagos.routes");
 const app = express();
 
 app.use(express.json());
@@ -16,6 +20,11 @@ app.use("/api/empleados", empleadoRoutes);
 app.use("/api/contratos-laborales", contratoLaboralRoutes);
 app.use("/api/fichas-medicas", fichaMedicaRoutes);
 app.use("/api/quejas-sugerencias", quejaSugerenciaRoutes);
+app.use("/api/planes", planesRoutes);
+app.use("/api/turnos-caja", turnosCajaRoutes);
+app.use("/api/suscripciones", suscripcionesRoutes);
+app.use("/api/pagos", pagosRoutes);
+
 
 app.use((req, res) => {
   res.status(404).json({ error: "Ruta no encontrada" });
