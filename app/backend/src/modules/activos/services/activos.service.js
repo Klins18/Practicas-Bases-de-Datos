@@ -1,5 +1,5 @@
-const MAX=2147483647;
-function idValido(v){return /^[1-9]\d*$/.test(String(v))&&Number(v)<=MAX;}
+const MAX=2147483647;const MAX_BIGINT=9223372036854775807n;
+function idValido(v){if(typeof v==="number"&&!Number.isSafeInteger(v))return false;if(!/^[1-9]\d*$/.test(String(v)))return false;try{return BigInt(v)<=MAX_BIGINT;}catch{return false;}}
 function entero(v,n,min=0){if(typeof v==='boolean'||!/^\d+$/.test(String(v))||!Number.isSafeInteger(Number(v))||Number(v)<min||Number(v)>MAX)throw Object.assign(new Error(`${n} debe ser un entero válido (mínimo ${min}).`),{status:400});return Number(v);}
 function fecha(v,n){if(typeof v!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(v))throw Object.assign(new Error(`${n} debe ser YYYY-MM-DD válido.`),{status:400});const d=new Date(`${v}T00:00:00Z`);if(Number.isNaN(d.getTime())||d.toISOString().slice(0,10)!==v)throw Object.assign(new Error(`${n} debe ser YYYY-MM-DD válido.`),{status:400});return v;}
 function texto(v,n,max){if(typeof v!=='string'||!v.trim()||v.trim().length>max)throw Object.assign(new Error(`${n} es obligatorio y admite hasta ${max} caracteres.`),{status:400});return v.trim();}
@@ -10,4 +10,5 @@ function validar(c,t){if(!c||typeof c!=='object'||Array.isArray(c))throw Object.
  if(t==='reposicion'){d.id_insumo=entero(c.id_insumo,'id_insumo',1);d.cantidad_recibida=entero(c.cantidad_recibida,'cantidad_recibida',1);d.fecha_reposicion=c.fecha_reposicion===undefined?null:fecha(c.fecha_reposicion,'fecha_reposicion');if(typeof c.costo_total==='boolean'||!/^\d+(\.\d{1,2})?$/.test(String(c.costo_total))||Number(c.costo_total)>99999999.99)throw Object.assign(new Error('costo_total debe ser no negativo, NUMERIC(10,2).'),{status:400});d.costo_total=Number(c.costo_total);}
  if(t==='consumo'){d.id_insumo=entero(c.id_insumo,'id_insumo',1);d.id_empleado=entero(c.id_empleado,'id_empleado',1);d.cantidad_retirada=entero(c.cantidad_retirada,'cantidad_retirada',1);d.fecha_consumo=c.fecha_consumo===undefined?null:fecha(c.fecha_consumo,'fecha_consumo');}
  return d;}
-module.exports={idValido,validar};
+function validarActualizacionInsumo(c){if(!c||typeof c!=='object'||Array.isArray(c))throw Object.assign(new Error('El cuerpo debe ser un objeto JSON.'),{status:400});return {nombre_insumo:texto(c.nombre_insumo,'nombre_insumo',100),stock_minimo:entero(c.stock_minimo,'stock_minimo')};}
+module.exports={idValido,validar,validarActualizacionInsumo};
