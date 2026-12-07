@@ -1,4 +1,5 @@
 const express = require("express");
+const path = require("node:path");
 const healthRoutes = require("./modules/health/health.routes");
 const miembrosRoutes = require("./modules/miembros/routes/miembros.routes");
 const asistenciaRoutes = require("./modules/miembros/routes/asistencia.routes");
@@ -34,6 +35,9 @@ app.use("/api/reportes", reportesRoutes);
 app.use("/api/productos", productosRoutes);
 app.use("/api/agenda", agendaRoutes);
 app.use("/api/activos", activosRoutes);
+
+const frontendPath = path.resolve(__dirname, "../../frontend");
+app.use(express.static(frontendPath));
 
 app.use((req, res) => {
   res.status(404).json({ error: "Ruta no encontrada" });
