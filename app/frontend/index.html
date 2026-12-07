@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#121a17">
+    <title>UCSP Fitness | Panel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar" aria-label="Navegación principal">
+        <a class="brand" href="index.html" aria-label="UCSP Fitness, inicio">
+          <span class="brand-mark">U</span>
+          <span class="brand-copy"><strong>UCSP</strong><small>FITNESS CLUB</small></span>
+        </a>
+
+        <div class="sidebar-label">MENÚ PRINCIPAL</div>
+        <nav class="nav flex-column app-nav">
+          <a class="nav-link active" href="index.html" aria-current="page"><span class="nav-icon">▦</span>Resumen</a>
+          <a class="nav-link" href="#miembros"><span class="nav-icon">♙</span>Miembros</a>
+          <a class="nav-link" href="#agenda"><span class="nav-icon">▣</span>Agenda y reservas</a>
+          <a class="nav-link" href="#ventas"><span class="nav-icon">↗</span>Ventas</a>
+          <a class="nav-link" href="#productos"><span class="nav-icon">◈</span>Productos</a>
+          <a class="nav-link" href="#finanzas"><span class="nav-icon">◷</span>Finanzas</a>
+          <a class="nav-link" href="#activos"><span class="nav-icon">⚙</span>Activos</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="status-card"><span class="status-dot"></span><span><strong>Modo local</strong><small>Panel de administración</small></span></div>
+          <div class="user-card"><span class="avatar">K</span><span><strong>Administrador</strong><small>Gimnasio UCSP</small></span><span class="user-more">•••</span></div>
+        </div>
+      </aside>
+
+      <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+      <main class="main-area">
+        <header class="topbar">
+          <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
+          <div class="breadcrumb-label">Panel <span>/</span> Resumen</div>
+          <div class="topbar-right"><span class="local-badge"><span class="status-dot"></span> Sistema local</span><span class="topbar-avatar">K</span></div>
+        </header>
+
+        <div class="content-wrap">
+          <section class="welcome-row">
+            <div>
+              <p class="eyebrow">PANEL DE CONTROL</p>
+              <h1>Resumen general</h1>
+              <p class="welcome-subtitle">Bienvenido al sistema de gestión del gimnasio.</p>
+            </div>
+            <div class="today-card"><span class="today-icon">▣</span><span><small>HOY</small><strong id="todayDate">Cargando fecha…</strong></span></div>
+          </section>
+
+          <section class="kpi-grid" aria-label="Indicadores principales">
+            <article class="kpi-card">
+              <div class="kpi-top"><span class="kpi-icon icon-lime">♙</span><span class="kpi-tag">MIEMBROS</span></div>
+              <div class="kpi-value">—</div><p class="kpi-caption">Resumen disponible al conectar el módulo</p>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-top"><span class="kpi-icon icon-orange">↗</span><span class="kpi-tag">VENTAS DE HOY</span></div>
+              <div class="kpi-value">—</div><p class="kpi-caption">Las ventas aparecerán aquí</p>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-top"><span class="kpi-icon icon-blue">▣</span><span class="kpi-tag">CLASES DE HOY</span></div>
+              <div class="kpi-value">—</div><p class="kpi-caption">Próximamente conectado a Agenda</p>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-top"><span class="kpi-icon icon-red">◈</span><span class="kpi-tag">STOCK BAJO</span></div>
+              <div class="kpi-value">—</div><p class="kpi-caption">Alertas de inventario</p>
+            </article>
+          </section>
+
+          <section class="dashboard-grid">
+            <article class="panel-card activity-panel">
+              <div class="panel-heading"><div><p class="eyebrow">ACTIVIDAD</p><h2>Accesos rápidos</h2></div><span class="panel-menu">•••</span></div>
+              <div class="quick-grid">
+                <a class="quick-action" href="#miembros"><span class="quick-icon quick-lime">♙</span><span><strong>Registrar miembro</strong><small>Agregar una nueva persona</small></span><b>→</b></a>
+                <a class="quick-action" href="#ventas"><span class="quick-icon quick-orange">↗</span><span><strong>Registrar venta</strong><small>Productos del gimnasio</small></span><b>→</b></a>
+                <a class="quick-action" href="#agenda"><span class="quick-icon quick-blue">▣</span><span><strong>Ver agenda</strong><small>Clases y reservas</small></span><b>→</b></a>
+                <a class="quick-action" href="#productos"><span class="quick-icon quick-purple">◈</span><span><strong>Ver productos</strong><small>Inventario disponible</small></span><b>→</b></a>
+              </div>
+            </article>
+            <article class="panel-card system-panel">
+              <div class="panel-heading"><div><p class="eyebrow">ESTADO</p><h2>Conexiones del sistema</h2></div></div>
+              <div class="connection-row"><span class="connection-icon">⌘</span><span><strong>Interfaz web</strong><small>HTML · CSS · JavaScript</small></span><span class="connection-state"><i></i>Lista</span></div>
+              <div class="connection-row"><span class="connection-icon db-icon">▤</span><span><strong>API y PostgreSQL</strong><small>Se verificará al conectar el panel</small></span><span class="connection-state pending"><i></i>Pendiente</span></div>
+              <div class="system-note"><span>i</span><p>Esta es la base visual. Los indicadores se conectarán a los módulos cuando el equipo integre sus pantallas.</p></div>
+            </article>
+          </section>
+          <footer class="footer"><span>UCSP FITNESS <b>·</b> SISTEMA DE GESTIÓN</span><span>Proyecto académico 2026</span></footer>
+        </div>
+      </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
