@@ -50,6 +50,8 @@ npm run dev
 
 Cuando aparezca `API disponible en http://localhost:3000`, comprueba primero que la API responde:
 
+El panel web también queda servido por Express en el mismo origen. Abre `http://localhost:3000/` en el navegador para usar el dashboard conectado a Agenda y Activos; no abras el HTML con Live Server para esta integración.
+
 ```text
 http://localhost:3000/api/health
 ```
