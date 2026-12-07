@@ -38,11 +38,23 @@ Desde `app/backend`, copia la plantilla de variables locales y edita `.env` con 
 Copy-Item .env.example .env
 ```
 
-Configura `DB_NAME`, `DB_USER` y `DB_PASSWORD`. El archivo `.env` es local y no se sube al repositorio.
+Configura `DB_NAME`, `DB_USER` y `DB_PASSWORD` con una cuenta de PostgreSQL que pueda crear bases de datos y tablas. El archivo `.env` es local y no se sube al repositorio.
+
+### Crear la base vacía y sus tablas
+
+Con el servicio de PostgreSQL iniciado y desde `app/backend`, ejecuta:
+
+```bash
+npm run db:setup
+```
+
+El comando crea la base indicada en `DB_NAME` si todavía no existe y ejecuta, en orden, los scripts SQL de la carpeta `sql/`. Crea las tablas, restricciones e índices, pero **no carga miembros, productos ni otros datos de prueba**. Al terminar, la base queda vacía y lista para que la aplicación registre información.
+
+El comando no borra ni reemplaza una base existente. Si ya encuentra todas las tablas, no las modifica; si encuentra un esquema parcial, se detiene para evitar cambios inesperados. No se ejecuta automáticamente cada vez que inicia la API: se usa una vez al preparar una instalación nueva.
 
 ### Iniciar la API
 
-En la misma carpeta (`app/backend`), ejecuta:
+Después de preparar la base, en la misma carpeta (`app/backend`), ejecuta:
 
 ```bash
 npm run dev
@@ -50,7 +62,7 @@ npm run dev
 
 Cuando aparezca `API disponible en http://localhost:3000`, comprueba primero que la API responde:
 
-El panel web también queda servido por Express en el mismo origen. Abre `http://localhost:3000/` en el navegador para usar el dashboard conectado a Agenda y Activos; no abras el HTML con Live Server para esta integración.
+El panel web también queda servido por Express en el mismo origen. Abre `http://localhost:3000/` en el navegador para usarlo conectado a la API; no abras el HTML con Live Server para esta integración.
 
 ```text
 http://localhost:3000/api/health
@@ -64,11 +76,11 @@ http://localhost:3000/api/health/database
 
 Esta ruta hace una consulta `SELECT 1`; no crea ni modifica tablas. Para detener el servidor, presiona `Ctrl+C` en la terminal.
 
-### Primer endpoint
+### Endpoints de miembros
 
-La ruta `GET http://localhost:3000/api/miembros` consulta todos los registros de la tabla `miembro`. Para consultar uno, envía `GET` a `http://localhost:3000/api/miembros/{id}`. La consulta individual responde `404` si el miembro no existe.
+La ruta `GET http://localhost:3000/api/miembros` consulta los registros de la tabla `miembro`. En una instalación nueva devuelve una lista vacía. Para consultar uno, envía `GET` a `http://localhost:3000/api/miembros/{id}`. La consulta individual responde `404` si el miembro no existe.
 
-Para registrar un miembro, envía una petición `POST` a `http://localhost:3000/api/miembros` con estos campos JSON obligatorios:
+Si quieres probar el registro manualmente, envía una petición `POST` a `http://localhost:3000/api/miembros` con estos campos JSON obligatorios. Este ejemplo solo crea datos si tú lo envías; el comando de preparación no lo ejecuta:
 
 ```json
 {
