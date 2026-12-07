@@ -65,11 +65,11 @@
             </article>
             <article class="kpi-card">
               <div class="kpi-top"><span class="kpi-icon icon-blue">▣</span><span class="kpi-tag">CLASES DE HOY</span></div>
-              <div class="kpi-value">—</div><p class="kpi-caption">Próximamente conectado a Agenda</p>
+              <div class="kpi-value" id="todaySessionsCount">—</div><p class="kpi-caption">Sesiones programadas para hoy</p>
             </article>
             <article class="kpi-card">
               <div class="kpi-top"><span class="kpi-icon icon-red">◈</span><span class="kpi-tag">STOCK BAJO</span></div>
-              <div class="kpi-value">—</div><p class="kpi-caption">Alertas de inventario</p>
+              <div class="kpi-value" id="lowStockCount">—</div><p class="kpi-caption">Insumos en o bajo el mínimo</p>
             </article>
           </section>
 
@@ -86,9 +86,118 @@
             <article class="panel-card system-panel">
               <div class="panel-heading"><div><p class="eyebrow">ESTADO</p><h2>Conexiones del sistema</h2></div></div>
               <div class="connection-row"><span class="connection-icon">⌘</span><span><strong>Interfaz web</strong><small>HTML · CSS · JavaScript</small></span><span class="connection-state"><i></i>Lista</span></div>
-              <div class="connection-row"><span class="connection-icon db-icon">▤</span><span><strong>API y PostgreSQL</strong><small>Se verificará al conectar el panel</small></span><span class="connection-state pending"><i></i>Pendiente</span></div>
-              <div class="system-note"><span>i</span><p>Esta es la base visual. Los indicadores se conectarán a los módulos cuando el equipo integre sus pantallas.</p></div>
+              <div class="connection-row"><span class="connection-icon db-icon">▤</span><span><strong>API y PostgreSQL</strong><small id="apiConnectionText">Comprobando conexión…</small></span><span class="connection-state pending" id="apiConnectionState"><i></i>Conectando</span></div>
+              <div class="system-note"><span>i</span><p>Agenda y Activos consultan los datos guardados en PostgreSQL a través de la API local.</p></div>
             </article>
+          </section>
+
+          <section class="module-section" id="agenda" aria-labelledby="agendaTitle">
+            <div class="module-heading">
+              <div><p class="eyebrow">PROGRAMACIÓN</p><h2 id="agendaTitle">Agenda y reservas</h2><p class="module-subtitle">Administra áreas, clases, horarios, sesiones y reservas de miembros.</p></div>
+              <button class="secondary-button" type="button" data-refresh="agenda">Actualizar datos</button>
+            </div>
+            <p class="module-message" id="agendaMessage" role="status" aria-live="polite"></p>
+            <div class="module-grid">
+              <article class="panel-card module-card">
+                <div class="panel-heading"><div><p class="eyebrow">ESPACIOS</p><h2>Áreas del gimnasio</h2></div></div>
+                <form class="data-form" data-resource="areas" data-module="agenda">
+                  <label>Nombre<input name="nombre_area" maxlength="50" required></label><label>Ubicación<input name="ubicacion_interna" maxlength="100" required></label><label>Capacidad máxima<input name="capacidad_maxima" type="number" min="1" required></label>
+                  <div class="form-actions"><button class="primary-button" type="submit">Guardar área</button><button class="cancel-edit" type="button" hidden>Cancelar edición</button></div>
+                </form>
+                <div class="table-scroll"><table><thead><tr><th>Área</th><th>Ubicación</th><th>Capacidad</th><th>Acciones</th></tr></thead><tbody id="list-areas"></tbody></table></div>
+              </article>
+
+              <article class="panel-card module-card">
+                <div class="panel-heading"><div><p class="eyebrow">CATÁLOGO</p><h2>Clases</h2></div></div>
+                <form class="data-form" data-resource="clases" data-module="agenda">
+                  <label>Nombre de la clase<input name="nombre_clase" maxlength="50" required></label><label>Nivel<select name="nivel_dificultad"><option value="">Sin especificar</option><option>Basico</option><option>Intermedio</option><option>Avanzado</option></select></label>
+                  <div class="form-actions"><button class="primary-button" type="submit">Guardar clase</button><button class="cancel-edit" type="button" hidden>Cancelar edición</button></div>
+                </form>
+                <div class="table-scroll"><table><thead><tr><th>Clase</th><th>Nivel</th><th>Acciones</th></tr></thead><tbody id="list-clases"></tbody></table></div>
+              </article>
+
+              <article class="panel-card module-card">
+                <div class="panel-heading"><div><p class="eyebrow">HORARIO SEMANAL</p><h2>Horarios de clase</h2></div></div>
+                <form class="data-form" data-resource="horarios" data-module="agenda">
+                  <label>Día<select name="dia_semana" required><option value="">Selecciona un día</option><option>Lunes</option><option>Martes</option><option>Miercoles</option><option>Jueves</option><option>Viernes</option><option>Sabado</option><option>Domingo</option></select></label><label>Hora de inicio<input name="hora_inicio" type="time" required></label><label>Hora de fin<input name="hora_fin" type="time" required></label><label>ID de clase<input name="id_clase" type="number" min="1" required></label>
+                  <div class="form-actions"><button class="primary-button" type="submit">Guardar horario</button><button class="cancel-edit" type="button" hidden>Cancelar edición</button></div>
+                </form>
+                <div class="table-scroll"><table><thead><tr><th>Día</th><th>Inicio</th><th>Fin</th><th>Clase</th><th>Acciones</th></tr></thead><tbody id="list-horarios"></tbody></table></div>
+              </article>
+
+              <article class="panel-card module-card">
+                <div class="panel-heading"><div><p class="eyebrow">CALENDARIO</p><h2>Sesiones programadas</h2></div></div>
+                <form class="data-form" data-resource="sesiones" data-module="agenda">
+                  <label>Fecha<input name="fecha" type="date" required></label><label>Inicio<input name="hora_inicio" type="time" required></label><label>Fin<input name="hora_fin" type="time" required></label><label>Estado<select name="estado" required><option>PROGRAMADA</option><option>FINALIZADA</option><option>CANCELADA</option></select></label><label>ID de horario<input name="id_horario" type="number" min="1" required></label><label>ID de empleado<input name="id_empleado" type="number" min="1" required></label><label>ID de área<input name="id_area" type="number" min="1" required></label>
+                  <div class="form-actions"><button class="primary-button" type="submit">Guardar sesión</button><button class="cancel-edit" type="button" hidden>Cancelar edición</button></div>
+                </form>
+                <div class="table-scroll"><table><thead><tr><th>Fecha</th><th>Hora</th><th>Horario</th><th>Empleado</th><th>Área</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="list-sesiones"></tbody></table></div>
+              </article>
+
+              <article class="panel-card module-card module-card-wide">
+                <div class="panel-heading"><div><p class="eyebrow">MIEMBROS</p><h2>Reservas</h2></div></div>
+                <form class="data-form form-inline" id="reservationForm">
+                  <label>ID de miembro<input name="id_miembro" type="number" min="1" required></label><label>ID de sesión<input name="id_sesion" type="number" min="1" required></label><button class="primary-button" type="submit">Reservar sesión</button>
+                </form>
+                <form class="data-form form-inline filter-form" id="memberReservationFilter"><label>Filtrar reservas por ID de miembro<input name="id_miembro" type="number" min="1"></label><button class="secondary-button" type="submit">Buscar</button><button class="text-button" type="button" id="clearReservationFilter">Ver todas</button></form>
+                <div class="table-scroll"><table><thead><tr><th>Miembro</th><th>Sesión</th><th>Clase</th><th>Fecha</th><th>Hora</th><th>Área</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="list-reservas"></tbody></table></div>
+              </article>
+            </div>
+          </section>
+
+          <section class="module-section" id="activos" aria-labelledby="activosTitle">
+            <div class="module-heading">
+              <div><p class="eyebrow">INVENTARIO Y MANTENIMIENTO</p><h2 id="activosTitle">Activos del gimnasio</h2><p class="module-subtitle">Controla equipos, servicios, insumos y movimientos de stock.</p></div>
+              <button class="secondary-button" type="button" data-refresh="activos">Actualizar datos</button>
+            </div>
+            <p class="module-message" id="activosMessage" role="status" aria-live="polite"></p>
+            <div class="module-grid">
+              <article class="panel-card module-card">
+                <div class="panel-heading"><div><p class="eyebrow">EQUIPAMIENTO</p><h2>Equipos</h2></div></div>
+                <p class="helper-text">Las características JSONB se administran desde Productos.</p>
+                <form class="data-form" data-resource="equipos" data-module="activos">
+                  <label>Nombre del equipo<input name="nombre_equipo" maxlength="100" required></label><label>Estado<select name="estado_operativo" required><option>Operativo</option><option>Mantenimiento</option></select></label><label>Costo de compra<input name="costo_compra" type="number" min="0" step="0.01"></label><label>ID de área<input name="id_area" type="number" min="1" required></label>
+                  <div class="form-actions"><button class="primary-button" type="submit">Guardar equipo</button><button class="cancel-edit" type="button" hidden>Cancelar edición</button></div>
+                </form>
+                <div class="table-scroll"><table><thead><tr><th>Equipo</th><th>Estado</th><th>Costo</th><th>Área</th><th>Acciones</th></tr></thead><tbody id="list-equipos"></tbody></table></div>
+              </article>
+
+              <article class="panel-card module-card">
+                <div class="panel-heading"><div><p class="eyebrow">SERVICIO TÉCNICO</p><h2>Mantenimientos</h2></div></div>
+                <form class="data-form" data-resource="mantenimientos" data-module="activos">
+                  <label>Fecha del servicio<input name="fecha_servicio" type="date" required></label><label>Costo del servicio<input name="costo_servicio" type="number" min="0" step="0.01" required></label><label>ID de equipo<input name="id_equipo" type="number" min="1" required></label>
+                  <div class="form-actions"><button class="primary-button" type="submit">Guardar mantenimiento</button><button class="cancel-edit" type="button" hidden>Cancelar edición</button></div>
+                </form>
+                <div class="table-scroll"><table><thead><tr><th>Fecha</th><th>Equipo</th><th>Costo</th><th>Acciones</th></tr></thead><tbody id="list-mantenimientos"></tbody></table></div>
+              </article>
+
+              <article class="panel-card module-card">
+                <div class="panel-heading"><div><p class="eyebrow">ALMACÉN</p><h2>Insumos internos</h2></div></div>
+                <form class="data-form" data-resource="insumos" data-module="activos">
+                  <label>Nombre del insumo<input name="nombre_insumo" maxlength="100" required></label><label>Stock inicial<input name="stock_actual" type="number" min="0" required></label><label>Stock mínimo<input name="stock_minimo" type="number" min="0" required></label>
+                  <div class="form-actions"><button class="primary-button" type="submit">Guardar insumo</button><button class="cancel-edit" type="button" hidden>Cancelar edición</button></div>
+                </form>
+                <p class="helper-text">Al editar un insumo solo se cambia su nombre y mínimo. El stock cambia con reposiciones y consumos.</p>
+                <div class="table-scroll"><table><thead><tr><th>Insumo</th><th>Stock</th><th>Mínimo</th><th>Acciones</th></tr></thead><tbody id="list-insumos"></tbody></table></div>
+              </article>
+
+              <article class="panel-card module-card module-card-wide">
+                <div class="panel-heading"><div><p class="eyebrow">MOVIMIENTOS</p><h2>Reposiciones y consumos</h2></div></div>
+                <div class="movement-grid">
+                  <form class="data-form movement-form" data-movement="reposiciones" data-module="activos">
+                    <h3>Registrar reposición</h3><label>ID de insumo<input name="id_insumo" type="number" min="1" required></label><label>Cantidad recibida<input name="cantidad_recibida" type="number" min="1" required></label><label>Costo total<input name="costo_total" type="number" min="0" step="0.01" required></label><label>Fecha<input name="fecha_reposicion" type="date"></label><button class="primary-button" type="submit">Ingresar stock</button>
+                  </form>
+                  <form class="data-form movement-form" data-movement="consumos" data-module="activos">
+                    <h3>Registrar consumo</h3><label>ID de insumo<input name="id_insumo" type="number" min="1" required></label><label>Cantidad retirada<input name="cantidad_retirada" type="number" min="1" required></label><label>ID de empleado<input name="id_empleado" type="number" min="1" required></label><label>Fecha<input name="fecha_consumo" type="date"></label><button class="primary-button" type="submit">Descontar stock</button>
+                  </form>
+                </div>
+                <div class="movement-grid movement-tables">
+                  <div><h3>Insumos en o bajo el mínimo</h3><div class="table-scroll"><table><thead><tr><th>Insumo</th><th>Stock</th><th>Mínimo</th></tr></thead><tbody id="list-bajo-minimo"></tbody></table></div></div>
+                  <div><h3>Últimas reposiciones</h3><div class="table-scroll"><table><thead><tr><th>Fecha</th><th>Insumo</th><th>Cantidad</th><th>Costo</th></tr></thead><tbody id="list-reposiciones"></tbody></table></div></div>
+                  <div><h3>Últimos consumos</h3><div class="table-scroll"><table><thead><tr><th>Fecha</th><th>Insumo</th><th>Cantidad</th><th>Empleado</th></tr></thead><tbody id="list-consumos"></tbody></table></div></div>
+                </div>
+              </article>
+            </div>
           </section>
           <footer class="footer"><span>UCSP FITNESS <b>·</b> SISTEMA DE GESTIÓN</span><span>Proyecto académico 2026</span></footer>
         </div>
