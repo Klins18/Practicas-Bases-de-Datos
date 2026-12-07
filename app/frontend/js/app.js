@@ -4,6 +4,20 @@ const sidebar = document.querySelector("#sidebar");
 const backdrop = document.querySelector("#sidebarBackdrop");
 const todayDate = document.querySelector("#todayDate");
 
+document.querySelectorAll("img[src^='assets/images/']").forEach((image) => {
+  image.addEventListener("error", () => {
+    image.hidden = true;
+    if (image.classList.contains("hero-photo")) {
+      image.closest(".hero-art")?.classList.remove("has-photo");
+    }
+  }, { once: true });
+  image.addEventListener("load", () => {
+    if (image.classList.contains("hero-photo")) {
+      image.closest(".hero-art")?.classList.add("has-photo");
+    }
+  }, { once: true });
+});
+
 const collections = {
   areas: { module: "agenda", path: "/agenda/areas", id: "id_area", label: "área", columns: [["nombre_area", "Área"], ["ubicacion_interna", "Ubicación"], ["capacidad_maxima", "Capacidad"]] },
   clases: { module: "agenda", path: "/agenda/clases", id: "id_clase", label: "clase", columns: [["nombre_clase", "Clase"], ["nivel_dificultad", "Nivel"]] },
