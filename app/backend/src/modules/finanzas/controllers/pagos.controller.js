@@ -50,12 +50,15 @@ async function crearPago(req, res) {
     const pago = await insertarPago(validacion.datos);
     res.status(201).json(pago);
   } catch (error) {
+    if (error.code === "23505" && error.constraint === "uq_pago_suscripcion") {
+      return res.status(409).json({ error: "La suscripción ya tiene un pago registrado." });
+    }
     if (error.code === "23503") {
       return res
         .status(400)
         .json({ error: "El id_suscripcion o id_turno indicado no existe." });
     }
-    if (error.code === "23514" || error.code === "22P02") {
+    if (error.code === "23514" || error.code === "22P02" || error.code === "22003") {
       return res
         .status(400)
         .json({ error: "Los datos del pago no cumplen las reglas de la base de datos." });
@@ -86,12 +89,15 @@ async function actualizarPago(req, res) {
 
     res.status(200).json(pago);
   } catch (error) {
+    if (error.code === "23505" && error.constraint === "uq_pago_suscripcion") {
+      return res.status(409).json({ error: "La suscripción ya tiene un pago registrado." });
+    }
     if (error.code === "23503") {
       return res
         .status(400)
         .json({ error: "El id_suscripcion o id_turno indicado no existe." });
     }
-    if (error.code === "23514" || error.code === "22P02") {
+    if (error.code === "23514" || error.code === "22P02" || error.code === "22003") {
       return res
         .status(400)
         .json({ error: "Los datos del pago no cumplen las reglas de la base de datos." });

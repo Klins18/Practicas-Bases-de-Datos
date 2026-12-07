@@ -1,7 +1,11 @@
-const ESTADOS_PERMITIDOS = new Set(["ACTIVA", "VENCIDA", "CANCELADA"]);
+const ESTADOS_PERMITIDOS = new Set(["ACTIVA", "VENCIDA", "SUSPENDIDA", "CANCELADA"]);
+const MAX_INT_POSTGRES = 2147483647;
 
 function validarIdSuscripcion(id) {
-  return /^[1-9]\d*$/.test(String(id));
+  const texto = String(id);
+  if (!/^[1-9]\d*$/.test(texto)) return false;
+  const numero = Number(texto);
+  return Number.isSafeInteger(numero) && numero <= MAX_INT_POSTGRES;
 }
 
 function parsearEnteroPositivo(valor) {
@@ -12,7 +16,8 @@ function parsearEnteroPositivo(valor) {
   if (!/^[1-9]\d*$/.test(str)) {
     return null;
   }
-  return Number(str);
+  const numero = Number(str);
+  return Number.isSafeInteger(numero) && numero <= MAX_INT_POSTGRES ? numero : null;
 }
 
 function esFechaValida(valor) {

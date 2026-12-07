@@ -16,3 +16,8 @@ CREATE TABLE turno_caja (
         OR (hora_cierre IS NOT NULL AND monto_final IS NOT NULL)
     )
 );
+
+-- Solo puede existir un turno abierto a la vez.
+CREATE UNIQUE INDEX IF NOT EXISTS uq_turno_caja_unico_abierto
+    ON turno_caja ((1))
+    WHERE hora_cierre IS NULL;

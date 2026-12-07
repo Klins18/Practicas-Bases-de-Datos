@@ -50,7 +50,10 @@ async function crearTurnoCaja(req, res) {
     const turno = await insertarTurnoCaja(validacion.datos);
     res.status(201).json(turno);
   } catch (error) {
-    if (error.code === "23514" || error.code === "22P02") {
+    if (error.code === "23505" && error.constraint === "uq_turno_caja_unico_abierto") {
+      return res.status(409).json({ error: "Ya existe un turno de caja abierto." });
+    }
+    if (error.code === "23514" || error.code === "22P02" || error.code === "22003") {
       return res
         .status(400)
         .json({ error: "Los datos del turno de caja no cumplen las reglas de la base de datos." });
@@ -81,7 +84,10 @@ async function actualizarTurnoCaja(req, res) {
 
     res.status(200).json(turno);
   } catch (error) {
-    if (error.code === "23514" || error.code === "22P02") {
+    if (error.code === "23505" && error.constraint === "uq_turno_caja_unico_abierto") {
+      return res.status(409).json({ error: "Ya existe otro turno de caja abierto." });
+    }
+    if (error.code === "23514" || error.code === "22P02" || error.code === "22003") {
       return res
         .status(400)
         .json({ error: "Los datos del turno de caja no cumplen las reglas de la base de datos." });

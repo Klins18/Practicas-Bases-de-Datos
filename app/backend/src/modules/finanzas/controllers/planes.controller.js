@@ -50,7 +50,7 @@ async function crearPlan(req, res) {
     const plan = await insertarPlan(validacion.datos);
     res.status(201).json(plan);
   } catch (error) {
-    if (error.code === "23514" || error.code === "22P02") {
+    if (error.code === "23514" || error.code === "22P02" || error.code === "22003") {
       return res
         .status(400)
         .json({ error: "Los datos del plan no cumplen las reglas de la base de datos." });
@@ -81,7 +81,7 @@ async function actualizarPlan(req, res) {
 
     res.status(200).json(plan);
   } catch (error) {
-    if (error.code === "23514" || error.code === "22P02") {
+    if (error.code === "23514" || error.code === "22P02" || error.code === "22003") {
       return res
         .status(400)
         .json({ error: "Los datos del plan no cumplen las reglas de la base de datos." });

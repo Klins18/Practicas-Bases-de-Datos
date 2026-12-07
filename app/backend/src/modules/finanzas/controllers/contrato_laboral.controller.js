@@ -55,6 +55,9 @@ async function crearContratoLaboral(req, res) {
     if (error.code === "23503") {
       return res.status(400).json({ error: "El empleado indicado no existe." });
     }
+    if (["23514", "22P02", "22003", "22001"].includes(error.code)) {
+      return res.status(400).json({ error: "Los datos del contrato no cumplen las reglas de la base de datos." });
+    }
 
     console.error("No se pudo crear el contrato:", error);
     res.status(500).json({ error: "No se pudo crear el contrato." });
@@ -83,6 +86,9 @@ async function actualizarContratoLaboral(req, res) {
   } catch (error) {
     if (error.code === "23503") {
       return res.status(400).json({ error: "El empleado indicado no existe." });
+    }
+    if (["23514", "22P02", "22003", "22001"].includes(error.code)) {
+      return res.status(400).json({ error: "Los datos del contrato no cumplen las reglas de la base de datos." });
     }
 
     console.error("No se pudo actualizar el contrato:", error);

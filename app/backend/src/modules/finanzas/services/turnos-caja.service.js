@@ -1,5 +1,11 @@
+const MAX_INT_POSTGRES = 2147483647;
+const MAX_MONTO_NUMERIC_6_2 = 9999.99;
+
 function validarIdTurno(id) {
-  return /^[1-9]\d*$/.test(String(id));
+  const texto = String(id);
+  if (!/^[1-9]\d*$/.test(texto)) return false;
+  const numero = Number(texto);
+  return Number.isSafeInteger(numero) && numero <= MAX_INT_POSTGRES;
 }
 
 function esFechaValida(valor) {
@@ -25,8 +31,9 @@ function parsearMontoOpcional(valor, nombreCampo) {
     return { error: `El campo ${nombreCampo} debe ser un número mayor o igual que 0.` };
   }
   const numero = Number(valor);
-  if (!Number.isFinite(numero) || numero < 0) {
-    return { error: `El campo ${nombreCampo} debe ser un número mayor o igual que 0.` };
+  if (!Number.isFinite(numero) || numero < 0 || numero > MAX_MONTO_NUMERIC_6_2 ||
+      !/^\d+(\.\d{1,2})?$/.test(String(valor).trim())) {
+    return { error: `El campo ${nombreCampo} debe ser mayor o igual que 0, tener máximo dos decimales y no superar 9999.99.` };
   }
   return { valor: numero };
 }
@@ -54,8 +61,9 @@ function validarDatosTurnoCaja(cuerpo) {
   }
 
   const montoInicial = Number(cuerpo.monto_inicial);
-  if (!Number.isFinite(montoInicial) || montoInicial < 0) {
-    return { error: "El campo monto_inicial debe ser un número mayor o igual que 0." };
+  if (!Number.isFinite(montoInicial) || montoInicial < 0 || montoInicial > MAX_MONTO_NUMERIC_6_2 ||
+      !/^\d+(\.\d{1,2})?$/.test(String(cuerpo.monto_inicial).trim())) {
+    return { error: "El campo monto_inicial debe ser mayor o igual que 0, tener máximo dos decimales y no superar 9999.99." };
   }
 
   const tieneHoraCierre =
