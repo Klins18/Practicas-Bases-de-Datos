@@ -11,6 +11,7 @@ const turnosCajaRoutes = require("./modules/finanzas/routes/turnos-caja.routes")
 const suscripcionesRoutes = require("./modules/finanzas/routes/suscripciones.routes");
 const pagosRoutes = require("./modules/finanzas/routes/pagos.routes");
 const ventasRoutes = require("./modules/ventas-reportes/routes/ventas.routes");
+const reportesRoutes = require("./modules/ventas-reportes/routes/reportes.routes");
 const app = express();
 
 app.use(express.json());
@@ -26,6 +27,7 @@ app.use("/api/turnos-caja", turnosCajaRoutes);
 app.use("/api/suscripciones", suscripcionesRoutes);
 app.use("/api/pagos", pagosRoutes);
 app.use("/api/ventas", ventasRoutes);
+app.use("/api/reportes", reportesRoutes);
 
 
 app.use((req, res) => {
