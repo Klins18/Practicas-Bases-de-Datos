@@ -1,7 +1,5 @@
 const columnas = ["nombre_producto", "precio_venta", "stock_actual"];
 
-// Lee el texto del CSV y valida cada fila.
-// Devuelve { error } si el archivo no sirve, o { filas, errores }.
 function leerCsvProductos(texto) {
     if (typeof texto !== "string" || texto.trim() === "") {
         return { error: "Envía el CSV como texto con Content-Type: text/csv." };
