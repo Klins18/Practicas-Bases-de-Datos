@@ -50,7 +50,12 @@ function renderProducts() {
     card.className = `product-card${stock < 1 ? " out-of-stock" : ""}`;
     const visual = document.createElement("div");
     visual.className = "product-visual";
-    visual.textContent = ["◌", "✳", "⌁", "◍", "◇"][index % 5];
+    const productImage = document.createElement("img");
+    productImage.src = `assets/images/productos/producto-${product.id_producto}.jpg`;
+    productImage.alt = product.nombre_producto;
+    productImage.loading = "lazy";
+    productImage.addEventListener("error", () => productImage.remove());
+    visual.append(productImage);
     const meta = document.createElement("div");
     meta.className = "product-meta";
     meta.innerHTML = `<span>PRODUCTO</span><b>#${String(product.id_producto).padStart(2, "0")}</b>`;
