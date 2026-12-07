@@ -4,12 +4,12 @@ const {
     insertarProductos,
     listarEquipos,
     actualizarCaracteristicas: guardarCaracteristicas
-} = require("../queries/productos.queries");
+} = require("../queries/Productos.queries");
 const {
     leerCsvProductos,
     validarIdEquipo,
     validarCaracteristicas
-} = require("../services/productos.service");
+} = require("../services/Productos.service");
 
 async function obtenerProductos(req, res) {
     try {

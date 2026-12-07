@@ -4,7 +4,7 @@ const {
     importarProductos,
     obtenerEquipos,
     actualizarCaracteristicas
-} = require("../controllers/productos.controller");
+} = require("../controllers/Productos.controller");
 
 const router = express.Router();
 

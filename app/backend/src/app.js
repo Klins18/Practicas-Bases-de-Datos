@@ -12,7 +12,7 @@ const suscripcionesRoutes = require("./modules/finanzas/routes/suscripciones.rou
 const pagosRoutes = require("./modules/finanzas/routes/pagos.routes");
 const ventasRoutes = require("./modules/ventas-reportes/routes/ventas.routes");
 const reportesRoutes = require("./modules/ventas-reportes/routes/reportes.routes");
-const productosRoutes = require("./modules/productos/routes/productos.routes");
+const productosRoutes = require("./modules/productos/routes/Productos.routes");
 const app = express();
 
 app.use(express.json());
