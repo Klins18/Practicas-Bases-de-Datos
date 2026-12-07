@@ -13,6 +13,8 @@ const pagosRoutes = require("./modules/finanzas/routes/pagos.routes");
 const ventasRoutes = require("./modules/ventas-reportes/routes/ventas.routes");
 const reportesRoutes = require("./modules/ventas-reportes/routes/reportes.routes");
 const productosRoutes = require("./modules/productos/routes/Productos.routes");
+const agendaRoutes = require("./modules/agenda/routes/agenda.routes");
+const activosRoutes = require("./modules/activos/routes/activos.routes");
 const app = express();
 
 app.use(express.json());
@@ -30,6 +32,8 @@ app.use("/api/pagos", pagosRoutes);
 app.use("/api/ventas", ventasRoutes);
 app.use("/api/reportes", reportesRoutes);
 app.use("/api/productos", productosRoutes);
+app.use("/api/agenda", agendaRoutes);
+app.use("/api/activos", activosRoutes);
 
 app.use((req, res) => {
   res.status(404).json({ error: "Ruta no encontrada" });
