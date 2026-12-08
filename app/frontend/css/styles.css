@@ -1498,7 +1498,7 @@ h1 i {
 .data-form input:focus,.data-form select:focus { border-color:#a9d767; box-shadow:0 0 0 3px rgba(183,237,85,.16); }
 .form-actions { grid-column:1 / -1; display:flex; align-items:center; gap:8px; }
 .primary-button,.secondary-button,.text-button,.table-action { min-height:34px; padding:8px 12px; border:0; border-radius:8px; cursor:pointer; font:700 10px "DM Sans",sans-serif; transition:.16s ease; }
-.primary-button { background:var(--sidebar); color:#fff; }
+.primary-button { background:var(--dark); color:#fff; }
 .primary-button:hover { background:#2d4034; }
 .secondary-button { border:1px solid #e3e9e4; background:white; color:#48564c; }
 .secondary-button:hover,.text-button:hover { background:#f3f7f0; }
