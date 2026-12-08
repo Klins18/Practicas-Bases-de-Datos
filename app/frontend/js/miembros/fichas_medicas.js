@@ -226,7 +226,10 @@ fichasMedicasList.addEventListener("click", async (event) => {
 });
 
 cancelFichaMedicaEdit.addEventListener("click", resetFichasMedicasForm);
-refreshFichasMedicas.addEventListener("click", loadFichasMedicas);
+refreshFichasMedicas.addEventListener("click", async () => {
+    await loadMiembrosFichaMedica();
+    await loadFichasMedicas();
+});
 
 async function initializeFichasMedicas() {
     await loadMiembrosFichaMedica();
