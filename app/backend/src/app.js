@@ -16,6 +16,7 @@ const reportesRoutes = require("./modules/ventas-reportes/routes/reportes.routes
 const productosRoutes = require("./modules/productos/routes/Productos.routes");
 const agendaRoutes = require("./modules/agenda/routes/agenda.routes");
 const activosRoutes = require("./modules/activos/routes/activos.routes");
+
 const app = express();
 
 app.use(express.json());
@@ -44,4 +45,3 @@ app.use((req, res) => {
 });
 
 module.exports = app;
-
