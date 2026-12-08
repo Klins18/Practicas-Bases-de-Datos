@@ -22,6 +22,7 @@
         <nav class="nav flex-column app-nav">
           <a class="nav-link active" href="index.html" aria-current="page"><span class="nav-icon"><img src="assets/images/icons/inicio.svg" alt=""></span>Inicio <span class="nav-arrow"></span></a>
           <a class="nav-link" href="#miembros"><span class="nav-icon"><img src="assets/images/icons/miembros.svg" alt=""></span>Miembros</a>
+          <a class="nav-link" href="#fichas-medicas">Fichas m&#233;dicas</a>
           <a class="nav-link" href="#agenda"><span class="nav-icon"><img src="assets/images/icons/agenda.svg" alt=""></span>Agenda</a>
           <a class="nav-link" href="ventas.html"><span class="nav-icon"><img src="assets/images/icons/ventas.svg" alt=""></span>Ventas</a>
           <a class="nav-link" href="#productos"><span class="nav-icon"><img src="assets/images/icons/productos.svg" alt=""></span>Productos</a>
@@ -229,6 +230,72 @@
               </article>
             </div>
           </section>
+<section class="module-section" id="fichas-medicas" aria-labelledby="fichasMedicasTitle">
+  <div class="module-heading">
+    <div>
+      <p class="eyebrow">SALUD Y BIENESTAR</p>
+      <h2 id="fichasMedicasTitle">Fichas m&#233;dicas</h2>
+      <p class="module-subtitle">Registra y administra las evaluaciones f&#237;sicas de los miembros.</p>
+    </div>
+    <button class="secondary-button" type="button" id="refreshFichasMedicas">Actualizar datos</button>
+  </div>
+  <p class="module-message" id="fichasMedicasMessage" role="status" aria-live="polite"></p>
+  <div class="module-grid">
+    <article class="panel-card module-card">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">EVALUACI&#211;N</p>
+          <h2>Nueva ficha m&#233;dica</h2>
+        </div>
+      </div>
+      <form class="data-form" id="fichasMedicasForm">
+        <label>Miembro
+          <select name="id_miembro" id="fichaMedicaMiembro" required>
+            <option value="">Selecciona un miembro</option>
+          </select>
+        </label>
+        <label>Fecha de evaluaci&#243;n
+          <input type="date" name="fecha_evaluacion" required>
+        </label>
+        <label>Peso (kg)
+          <input type="number" name="peso" min="0.01" max="999.99" step="0.01" required>
+        </label>
+        <label>Altura (m)
+          <input type="number" name="altura" min="0.01" max="9.99" step="0.01" required>
+        </label>
+        <label>Porcentaje de grasa (%)
+          <input type="number" name="porcentaje_grasa" min="0" max="100" step="0.01" required>
+        </label>
+        <label>Notas m&#233;dicas (opcional)
+          <textarea name="notas_medicas" rows="3" maxlength="1000"></textarea>
+        </label>
+        <div class="form-actions">
+          <button class="primary-button" type="submit" id="fichasMedicasSubmit">Registrar ficha</button>
+          <button class="secondary-button" type="button" id="cancelFichaMedicaEdit" hidden>Cancelar edici&#243;n</button>
+        </div>
+      </form>
+    </article>
+    <article class="panel-card module-card module-card-wide">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">HISTORIAL</p>
+          <h2>Fichas m&#233;dicas registradas</h2>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th><th>Miembro</th><th>Fecha</th><th>Peso (kg)</th>
+              <th>Altura (m)</th><th>Grasa (%)</th><th>Notas m&#233;dicas</th><th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="list-fichas-medicas"></tbody>
+        </table>
+      </div>
+    </article>
+  </div>
+</section>
 <section class="module-section" id="agenda" aria-labelledby="agendaTitle">
             <div class="module-heading">
               <div><p class="eyebrow">PROGRAMACIÓN</p><h2 id="agendaTitle">Agenda y reservas</h2><p class="module-subtitle">Administra áreas, clases, horarios, sesiones y reservas de miembros.</p></div>
@@ -345,5 +412,6 @@
     <script src="js/app.js"></script>
     <script src="js/miembros/miembros.js"></script>
     <script src="js/miembros/asistencias.js"></script>
+    <script src="js/miembros/fichas_medicas.js"></script>
   </body>
 </html>
