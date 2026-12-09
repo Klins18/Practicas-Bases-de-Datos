@@ -126,3 +126,12 @@ Toallas,100,20
 ```
 
 Las importaciones agregan registros nuevos. Para cambiar el stock de un insumo existente, usa los formularios de reposición y consumo, que también registran el movimiento.
+
+## CSV de prueba
+
+En la carpeta csv_pruebas/ hay archivos listos para probar las importaciones de activos. Cada uno incluye 10 registros de ejemplo:
+
+- csv_pruebas/equipos_prueba.csv
+- csv_pruebas/insumos_prueba.csv
+
+Desde Activos, selecciona el archivo correspondiente en el formulario de importación. El CSV de equipos usa id_area=1 como ejemplo: crea primero esa área en Agenda o cambia ese valor por el ID de un área existente. Los CSV agregan datos a la base; impórtalos una sola vez o cambia los nombres antes de repetir la prueba, porque el sistema rechaza nombres ya registrados. Estos archivos no se cargan automáticamente al preparar la base.
