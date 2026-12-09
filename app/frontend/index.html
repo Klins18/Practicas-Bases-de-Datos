@@ -295,6 +295,74 @@
     </article>
   </div>
 </section>
+<section class="module-section" id="quejas-sugerencias" aria-labelledby="quejasSugerenciasTitle">
+                    <div class="module-heading">
+                        <div>
+                            <p class="eyebrow">ATENCIÓN AL MIEMBRO</p>
+                            <h2 id="quejasSugerenciasTitle">Quejas y sugerencias</h2>
+                            <p class="module-subtitle">Registra y administra las solicitudes de los miembros.</p>
+                        </div>
+                        <button class="secondary-button" type="button" id="refreshQuejasSugerencias">Actualizar datos</button>
+                    </div>
+                    <p class="module-message" id="quejasSugerenciasMessage" role="status" aria-live="polite"></p>
+                    <div class="module-grid">
+                        <article class="panel-card module-card">
+                            <div class="panel-heading">
+                                <div>
+                                    <p class="eyebrow">REGISTRO</p>
+                                    <h2>Nueva solicitud</h2>
+                                </div>
+                            </div>
+                            <form class="data-form" id="quejasSugerenciasForm">
+                                <label>
+                                    Miembro
+                                    <select name="id_miembro" id="quejaMiembro" required>
+                                        <option value="">Selecciona un miembro</option>
+                                    </select>
+                                </label>
+                                <label>
+                                    Tipo de solicitud
+                                    <select name="tipo_solicitud" required>
+                                        <option value="">Selecciona el tipo</option>
+                                        <option value="queja">Queja</option>
+                                        <option value="sugerencia">Sugerencia</option>
+                                    </select>
+                                </label>
+                                <label>
+                                    Descripción
+                                    <textarea name="descripcion" rows="4" maxlength="1000" required></textarea>
+                                </label>
+                                <div class="form-actions">
+                                    <button class="primary-button" type="submit" id="quejasSugerenciasSubmit">Registrar solicitud</button>
+                                    <button class="secondary-button" type="button" id="cancelQuejaSugerenciaEdit" hidden>Cancelar edición</button>
+                                </div>
+                            </form>
+                        </article>
+                        <article class="panel-card module-card module-card-wide">
+                            <div class="panel-heading">
+                                <div>
+                                    <p class="eyebrow">SOLICITUDES</p>
+                                    <h2>Quejas y sugerencias registradas</h2>
+                                </div>
+                            </div>
+                            <div class="table-scroll">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Fecha</th>
+                                            <th>Tipo</th>
+                                            <th>Descripción</th>
+                                            <th>Miembro</th>
+                                            <th>Acciones</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="list-quejas-sugerencias"></tbody>
+                                </table>
+                            </div>
+                        </article>
+                    </div>
+                </section>
 <section class="module-section" id="agenda" aria-labelledby="agendaTitle">
             <div class="module-heading">
               <div><p class="eyebrow">PROGRAMACIÓN</p><h2 id="agendaTitle">Agenda y reservas</h2><p class="module-subtitle">Administra áreas, clases, horarios, sesiones y reservas de miembros.</p></div>
@@ -349,6 +417,124 @@
             </div>
           </section>
 
+<section class="module-section" id="finanzas" aria-labelledby="finanzasTitle">
+                    <div class="module-heading">
+                        <div>
+                            <p class="eyebrow">GESTIÓN ADMINISTRATIVA</p>
+                            <h2 id="finanzasTitle">Finanzas y personal</h2>
+                            <p class="module-subtitle">Administra los empleados y sus contratos laborales.</p>
+                        </div>
+                    </div>
+
+                    <p class="module-message" id="empleadosMessage" role="status" aria-live="polite"></p>
+                    <div class="module-grid">
+                        <article class="panel-card module-card module-card-wide">
+                            <div class="panel-heading">
+                                <div>
+                                    <p class="eyebrow">PERSONAL</p>
+                                    <h2>Empleados</h2>
+                                </div>
+                                <button class="secondary-button" type="button" id="refreshEmpleados">Actualizar datos</button>
+                            </div>
+                            <form class="data-form" id="empleadosForm">
+                                <label>
+                                    DNI
+                                    <input type="text" name="dni" maxlength="8" required>
+                                </label>
+                                <label>
+                                    Nombres
+                                    <input type="text" name="nombre" maxlength="50" required>
+                                </label>
+                                <label>
+                                    Apellidos
+                                    <input type="text" name="apellido" maxlength="50" required>
+                                </label>
+                                <label>
+                                    Estado
+                                    <select name="estado" required>
+                                        <option value="Activo">Activo</option>
+                                        <option value="Despedido">Despedido</option>
+                                        <option value="Suspendido">Suspendido</option>
+                                    </select>
+                                </label>
+                                <div class="form-actions">
+                                    <button class="primary-button" type="submit" id="empleadosSubmit">Registrar empleado</button>
+                                    <button class="secondary-button" type="button" id="cancelEmpleadoEdit" hidden>Cancelar edición</button>
+                                </div>
+                            </form>
+                            <div class="table-scroll">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>DNI</th>
+                                            <th>Nombre</th>
+                                            <th>Apellido</th>
+                                            <th>Estado</th>
+                                            <th>Acciones</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="list-empleados"></tbody>
+                                </table>
+                            </div>
+                        </article>
+
+                        <article class="panel-card module-card module-card-wide">
+                            <div class="panel-heading">
+                                <div>
+                                    <p class="eyebrow">VÍNCULO LABORAL</p>
+                                    <h2>Contratos laborales</h2>
+                                </div>
+                                <button class="secondary-button" type="button" id="refreshContratosLaborales">Actualizar datos</button>
+                            </div>
+                            <p class="module-message" id="contratosLaboralesMessage" role="status" aria-live="polite"></p>
+                            <form class="data-form" id="contratosLaboralesForm">
+                                <label>
+                                    Empleado
+                                    <select name="id_empleado" id="contratoEmpleado" required>
+                                        <option value="">Selecciona un empleado</option>
+                                    </select>
+                                </label>
+                                <label>
+                                    Fecha de inicio
+                                    <input type="date" name="fecha_inicio" required>
+                                </label>
+                                <label>
+                                    Fecha de fin
+                                    <input type="date" name="fecha_fin">
+                                </label>
+                                <label>
+                                    Salario base
+                                    <input type="number" name="salario_base" min="0" step="0.01" required>
+                                </label>
+                                <label>
+                                    Puesto
+                                    <input type="text" name="puesto" maxlength="100" required>
+                                </label>
+                                <div class="form-actions">
+                                    <button class="primary-button" type="submit" id="contratosLaboralesSubmit">Registrar contrato</button>
+                                    <button class="secondary-button" type="button" id="cancelContratoLaboralEdit" hidden>Cancelar edición</button>
+                                </div>
+                            </form>
+                            <div class="table-scroll">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Empleado</th>
+                                            <th>Inicio</th>
+                                            <th>Fin</th>
+                                            <th>Salario</th>
+                                            <th>Puesto</th>
+                                            <th>Acciones</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="list-contratos-laborales"></tbody>
+                                </table>
+                            </div>
+                        </article>
+                    </div>
+                </section>
           <section class="module-section" id="activos" aria-labelledby="activosTitle">
             <div class="module-heading">
               <div><p class="eyebrow">INVENTARIO Y MANTENIMIENTO</p><h2 id="activosTitle">Activos del gimnasio</h2><p class="module-subtitle">Controla equipos, servicios, insumos y movimientos de stock.</p></div>
@@ -412,5 +598,8 @@
     <script src="js/miembros/miembros.js"></script>
     <script src="js/miembros/asistencias.js"></script>
     <script src="js/miembros/fichas_medicas.js"></script>
+<script src="js/miembros/quejas_sugerencias.js"></script>
+<script src="js/finanzas/empleados.js"></script>
+<script src="js/finanzas/contratos_laborales.js"></script>
   </body>
 </html>
