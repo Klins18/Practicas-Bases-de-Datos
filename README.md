@@ -104,3 +104,25 @@ Para eliminarlo, envía `DELETE` a `http://localhost:3000/api/miembros/{id}`. Si
 - `POST /api/asistencias` registra la entrada; `hora_salida` puede enviarse como `null`.
 - `PATCH /api/asistencias/{id}/salida` registra la hora local de salida. Solo cierra una asistencia abierta; responde `409` si ya fue cerrada.
 - La base permite una sola asistencia abierta por miembro; si intenta crear otra antes de registrar la salida, la API responde `409`.
+
+### Importar equipos e insumos desde CSV
+
+En **Activos**, puedes cargar equipos e insumos por lote. Cada archivo debe usar UTF-8, incluir el encabezado exacto indicado y no superar 5000 filas. El sistema valida todas las filas antes de insertar; si encuentra errores o nombres ya registrados, no importa ninguna fila.
+
+Para equipos, usa:
+
+```csv
+nombre_equipo,estado_operativo,costo_compra,id_area
+Caminadora,Operativo,3500.00,1
+```
+
+`estado_operativo` acepta `Operativo` o `Mantenimiento`; `costo_compra` puede quedar vacío y `id_area` debe corresponder a un área existente.
+
+Para insumos, usa:
+
+```csv
+nombre_insumo,stock_actual,stock_minimo
+Toallas,100,20
+```
+
+Las importaciones agregan registros nuevos. Para cambiar el stock de un insumo existente, usa los formularios de reposición y consumo, que también registran el movimiento.

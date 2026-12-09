@@ -1,4 +1,5 @@
 const r=require("express").Router();const c=require("../controllers/activos.controller");
+ r.post("/importar/equipos",require("express").text({type:"text/csv",limit:"1mb"}),c.importarEquipos);r.post("/importar/insumos",require("express").text({type:"text/csv",limit:"1mb"}),c.importarInsumos);
 function crud(path,x){r.get(path,x.listar);r.get(`${path}/:id`,x.obtener);r.post(path,x.crear);r.put(`${path}/:id`,x.actualizar);r.delete(`${path}/:id`,x.eliminar);}
 crud("/equipos",c.equipos);r.get("/mantenimientos",c.mantenimientos.listar);r.get("/mantenimientos/:id",c.mantenimientos.obtener);r.post("/mantenimientos",c.mantenimientos.crear);r.put("/mantenimientos/:id",c.mantenimientos.actualizar);r.delete("/mantenimientos/:id",c.mantenimientos.eliminar);r.get("/insumos/bajo-minimo",c.insumosBajoMinimo);crud("/insumos",c.insumos);r.get("/reposiciones",c.reposiciones.listar);r.post("/reposiciones",c.reposiciones.crear);r.get("/consumos",c.consumos.listar);r.post("/consumos",c.consumos.crear);
 module.exports=r;
