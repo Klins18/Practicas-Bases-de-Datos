@@ -148,3 +148,7 @@ Las migraciones de sql/05_migraciones/ se aplican automáticamente al ejecutar n
 ### Probar las reglas referenciales
 
 Después de iniciar la API o ejecutar npm run db:setup, puedes verificar las reglas ejecutando pruebas/verificar_integridad_referencial.sql desde pgAdmin con la base del proyecto seleccionada. El script crea registros temporales, verifica CASCADE y SET NULL, y termina con ROLLBACK para no conservarlos. Si el script muestra un error y deja la transacción abortada, ejecuta ROLLBACK antes de continuar.
+
+### Evidencia de optimización con EXPLAIN
+
+El archivo pruebas/explicar_indices_ventas.sql compara el plan del reporte de ventas por producto antes y después de usar idx_venta_fecha e idx_detalle_venta_venta. Usa 100 000 filas temporales dentro de una transacción y termina con ROLLBACK; luego actualiza las estadísticas con los datos reales. Para reproducirlo, detén la API y ejecútalo en pgAdmin sobre una base de desarrollo. La salida medida en esta ejecución, con los planes antes y después, está en evidencia/plan_ejecucion_indices.md. Con 100 000 filas sintéticas, se observó 18.527 ms antes y 6.109 ms después; los tiempos corresponden a una sola medición y pueden variar.
