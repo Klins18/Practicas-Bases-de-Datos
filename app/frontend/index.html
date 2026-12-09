@@ -596,6 +596,49 @@
             </div>
           </section>
 
+        <section class="module-section" id="productos" aria-labelledby="productosTitle">
+            <div class="module-heading">
+              <div>
+                <p class="eyebrow">CATÁLOGO E INVENTARIO</p>
+                <h2 id="productosTitle">Productos y equipos</h2>
+                <p class="module-subtitle">Importa productos desde un CSV y administra las características variables de los equipos.</p>
+              </div>
+              <button class="secondary-button" type="button" id="refreshProductos">Actualizar datos</button>
+            </div>
+            <p class="module-message" id="productosMessage" role="status" aria-live="polite"></p>
+            <div class="module-grid">
+              <article class="panel-card module-card">
+                <div class="panel-heading"><div><p class="eyebrow">IMPORTACIÓN</p><h2>Importar productos (CSV)</h2></div></div>
+                <p class="helper-text">La primera línea debe ser <b>nombre_producto,precio_venta,stock_actual</b>. Si alguna fila tiene errores, no se importa nada.</p>
+                <form class="data-form" id="importarCsvForm">
+                  <label>Archivo CSV<input id="archivoCsv" name="archivo" type="file" accept=".csv,text/csv" required></label>
+                  <div class="form-actions"><button class="btn btn-dark btn-sm submit-btn" type="submit">Importar productos</button></div>
+                </form>
+                <div id="importResultado"></div>
+              </article>
+
+              <article class="panel-card module-card">
+                <div class="panel-heading"><div><p class="eyebrow">INVENTARIO</p><h2>Productos</h2></div></div>
+                <div class="table-scroll"><table><thead><tr><th>ID</th><th>Producto</th><th>Precio</th><th>Stock</th></tr></thead><tbody id="list-productos"></tbody></table></div>
+              </article>
+
+              <article class="panel-card module-card module-card-wide">
+                <div class="panel-heading"><div><p class="eyebrow">JSONB</p><h2>Características de los equipos</h2></div></div>
+                <p class="helper-text">Cada equipo guarda sus características variables en un JSON. Pulsa Editar en un equipo para modificarlas.</p>
+                <div class="table-scroll"><table><thead><tr><th>ID</th><th>Equipo</th><th>Estado</th><th>Características</th><th>Acciones</th></tr></thead><tbody id="list-equipos-json"></tbody></table></div>
+                <form class="data-form" id="caracteristicasForm">
+                  <p class="helper-text" id="caracteristicasEquipo">Elige un equipo con el botón Editar.</p>
+                  <div id="filasCaracteristicas"></div>
+                  <div class="form-actions">
+                    <button class="secondary-button" id="agregarCaracteristica" type="button">+ Agregar característica</button>
+                    <button class="btn btn-dark btn-sm submit-btn" type="submit">Guardar características</button>
+                    <button class="text-button" id="cancelarCaracteristicas" type="button" hidden>Cancelar edición</button>
+                  </div>
+                </form>
+              </article>
+            </div>
+          </section>
+
           <section class="module-section py-4" id="finanzas" aria-labelledby="finanzasTitle">
             <div class="module-heading d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
               <div>
