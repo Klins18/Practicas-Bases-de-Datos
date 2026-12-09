@@ -1,6 +1,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { Client } = require("pg");
+const { runPendingMigrations } = require("./run-migrations");
 require("dotenv").config({ path: path.resolve(__dirname, "../.env") });
 
 const host = process.env.DB_HOST || "localhost";
@@ -20,7 +21,10 @@ function findSqlFiles(directory) {
     .sort((left, right) => left.name.localeCompare(right.name, "en"))
     .flatMap((entry) => {
       const entryPath = path.join(directory, entry.name);
-      if (entry.isDirectory()) return findSqlFiles(entryPath);
+      if (entry.isDirectory()) {
+        if (entry.name === "05_migraciones") return [];
+        return findSqlFiles(entryPath);
+      }
       return entry.isFile() && entry.name.toLowerCase().endsWith(".sql") ? [entryPath] : [];
     });
 }
@@ -110,6 +114,7 @@ async function initializeSchema() {
 async function main() {
   await createDatabaseIfMissing();
   await initializeSchema();
+  await runPendingMigrations();
 }
 
 main().catch((error) => {

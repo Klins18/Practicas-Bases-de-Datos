@@ -48,9 +48,9 @@ Con el servicio de PostgreSQL iniciado y desde `app/backend`, ejecuta:
 npm run db:setup
 ```
 
-El comando crea la base indicada en `DB_NAME` si todavía no existe y ejecuta, en orden, los scripts SQL de la carpeta `sql/`. Crea las tablas, restricciones e índices, pero **no carga miembros, productos ni otros datos de prueba**. Al terminar, la base queda vacía y lista para que la aplicación registre información.
+El comando crea la base indicada en DB_NAME si todavía no existe, ejecuta los scripts de esquema de sql/ y luego aplica las migraciones pendientes de sql/05_migraciones/. Crea las tablas, restricciones e índices, pero **no carga miembros, productos ni otros datos de prueba**. Al terminar, la base queda vacía y lista para que la aplicación registre información.
 
-El comando no borra ni reemplaza una base existente. Si ya encuentra todas las tablas, no las modifica; si encuentra un esquema parcial, se detiene para evitar cambios inesperados. No se ejecuta automáticamente cada vez que inicia la API: se usa una vez al preparar una instalación nueva.
+El comando no borra ni reemplaza una base existente. Si encuentra todas las tablas, conserva el esquema y aplica solo las migraciones pendientes. Si encuentra un esquema parcial, se detiene para evitar cambios inesperados. La API también revisa y aplica las migraciones pendientes antes de iniciar.
 
 ### Iniciar la API
 
@@ -135,3 +135,16 @@ En la carpeta csv_pruebas/ hay archivos listos para probar las importaciones de 
 - csv_pruebas/insumos_prueba.csv
 
 Desde Activos, selecciona el archivo correspondiente en el formulario de importación. El CSV de equipos usa id_area=1 como ejemplo: crea primero esa área en Agenda o cambia ese valor por el ID de un área existente. Los CSV agregan datos a la base; impórtalos una sola vez o cambia los nombres antes de repetir la prueba, porque el sistema rechaza nombres ya registrados. Estos archivos no se cargan automáticamente al preparar la base.
+
+### Reglas de borrado referencial
+
+- Al eliminar una sesión o un miembro, se eliminan sus reservas dependientes (ON DELETE CASCADE).
+- Al eliminar una venta, se eliminan sus detalles (ON DELETE CASCADE).
+- Al eliminar un miembro, sus quejas y sugerencias se conservan sin asociar al miembro (ON DELETE SET NULL); por eso, id_miembro admite NULL.
+- Las relaciones de pagos, contratos, movimientos de stock y mantenimiento conservan su protección referencial predeterminada para no borrar historial financiero u operativo.
+
+Las migraciones de sql/05_migraciones/ se aplican automáticamente al ejecutar npm run db:setup y antes de iniciar la API con npm run dev o npm start. El sistema registra cada migración en schema_migrations y ejecuta cada archivo una sola vez. La migración de reglas referenciales conserva los registros existentes y cambia el comportamiento de futuros borrados; no hace falta ejecutar SQL manualmente en pgAdmin.
+
+### Probar las reglas referenciales
+
+Después de iniciar la API o ejecutar npm run db:setup, puedes verificar las reglas ejecutando pruebas/verificar_integridad_referencial.sql desde pgAdmin con la base del proyecto seleccionada. El script crea registros temporales, verifica CASCADE y SET NULL, y termina con ROLLBACK para no conservarlos. Si el script muestra un error y deja la transacción abortada, ejecuta ROLLBACK antes de continuar.

@@ -6,7 +6,7 @@ CREATE TABLE detalle_venta (
   id_producto INT NOT NULL,
 
   CONSTRAINT fk_detalle_venta_venta FOREIGN KEY (id_venta)
-    REFERENCES venta (id_venta),
+    REFERENCES venta (id_venta) ON DELETE CASCADE,
   CONSTRAINT fk_detalle_venta_producto FOREIGN KEY (id_producto)
     REFERENCES producto (id_producto),
   CONSTRAINT ck_detalle_venta_cantidad CHECK (cantidad > 0),
