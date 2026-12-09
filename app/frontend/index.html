@@ -39,11 +39,12 @@
       <main class="main-area">
         <header class="topbar">
           <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
-          <div class="topbar-context"><span class="context-mark">UF</span><span>Gimnasio <b>/</b> Inicio</span></div>
+          <div class="topbar-context"><span class="context-mark">UF</span><span>Gimnasio <b>/</b> <span id="currentViewLabel">Inicio</span></span></div>
           <div class="topbar-right"><span class="local-badge"><i></i> OPERACIÓN LOCAL</span><button class="bell-button" aria-label="Notificaciones" type="button"><img src="assets/images/icons/notificaciones.svg" alt=""></button><span class="topbar-avatar">K</span></div>
         </header>
 
         <div class="content-wrap">
+          <section class="view-section" data-view="inicio">
           <section class="hero-panel">
             <div class="hero-grain"></div><div class="hero-copy">
               <p class="hero-kicker"><span></span> TU CLUB, EN MOVIMIENTO</p>
@@ -82,8 +83,9 @@
               <div class="status-bottom"><span class="pulse"></span> ENTORNO DE DESARROLLO <span class="status-bottom-line"></span><span>UCSP / 2026</span></div>
             </article>
           </section>
+          </section>
 
-<section class="module-section" id="miembros" aria-labelledby="miembrosTitle">
+<section class="module-section view-section" data-view="miembros" id="miembros" aria-labelledby="miembrosTitle">
             <div class="module-heading">
               <div>
                 <p class="eyebrow">COMUNIDAD</p>
@@ -160,7 +162,7 @@
               </article>
             </div>
           </section>
-          <section class="module-section" id="asistencias" aria-labelledby="asistenciasTitle">
+          <section class="module-section view-section" data-view="miembros" id="asistencias" aria-labelledby="asistenciasTitle">
             <div class="module-heading">
               <div>
                 <p class="eyebrow">CONTROL DE ACCESO</p>
@@ -231,7 +233,7 @@
               </article>
             </div>
           </section>
-<section class="module-section" id="fichas-medicas" aria-labelledby="fichasMedicasTitle">
+<section class="module-section view-section" data-view="miembros" id="fichas-medicas" aria-labelledby="fichasMedicasTitle">
   <div class="module-heading">
     <div>
       <p class="eyebrow">SALUD Y BIENESTAR</p>
@@ -297,7 +299,7 @@
     </article>
   </div>
 </section>
-<section class="module-section" id="quejas-sugerencias" aria-labelledby="quejasSugerenciasTitle">
+<section class="module-section view-section" data-view="miembros" id="quejas-sugerencias" aria-labelledby="quejasSugerenciasTitle">
                     <div class="module-heading">
                         <div>
                             <p class="eyebrow">ATENCIÓN AL MIEMBRO</p>
@@ -365,7 +367,7 @@
                         </article>
                     </div>
                 </section>
-<section class="module-section" id="agenda" aria-labelledby="agendaTitle">
+<section class="module-section view-section" data-view="agenda" id="agenda" aria-labelledby="agendaTitle">
 
 
 
@@ -423,7 +425,7 @@
             </div>
           </section>
 
-<section class="module-section" id="finanzas-personal" aria-labelledby="finanzasPersonalTitle">
+<section class="module-section view-section" data-view="finanzas-personal" id="finanzas-personal" aria-labelledby="finanzasPersonalTitle">
                     <div class="module-heading">
                         <div>
                             <p class="eyebrow">GESTIÓN ADMINISTRATIVA</p>
@@ -541,12 +543,34 @@
                         </article>
                     </div>
                 </section>
-          <section class="module-section" id="activos" aria-labelledby="activosTitle">
+          <section class="module-section view-section" data-view="activos" id="activos" aria-labelledby="activosTitle">
             <div class="module-heading">
               <div><p class="eyebrow">INVENTARIO Y MANTENIMIENTO</p><h2 id="activosTitle">Activos del gimnasio</h2><p class="module-subtitle">Controla equipos, servicios, insumos y movimientos de stock.</p></div>
               <button class="secondary-button" type="button" data-refresh="activos">Actualizar datos</button>
             </div>
             <p class="module-message" id="activosMessage" role="status" aria-live="polite"></p>
+            <article class="panel-card module-card module-card-wide activos-import-card">
+              <div class="panel-heading"><div><p class="eyebrow">CARGA MASIVA</p><h2>Importar equipos e insumos desde CSV</h2></div></div>
+              <p class="helper-text">Cada archivo se valida completo antes de guardar. Si tiene errores o referencias inválidas, no se importa ninguna fila.</p>
+              <div class="movement-grid">
+                <form class="data-form movement-form" data-activos-import="equipos">
+                  <h3>Equipos</h3>
+                  <p class="helper-text">Encabezado: <code>nombre_equipo,estado_operativo,costo_compra,id_area</code>. El área indicada debe existir.</p>
+                  <a class="text-button" href="plantillas/activos-equipos.csv" download>Descargar plantilla</a>
+                  <label>Archivo CSV<input name="archivo" type="file" accept=".csv,text/csv" required></label>
+                  <button class="primary-button" type="submit">Importar equipos</button>
+                </form>
+                <form class="data-form movement-form" data-activos-import="insumos">
+                  <h3>Insumos</h3>
+                  <p class="helper-text">Encabezado: <code>nombre_insumo,stock_actual,stock_minimo</code>.</p>
+                  <a class="text-button" href="plantillas/activos-insumos.csv" download>Descargar plantilla</a>
+                  <label>Archivo CSV<input name="archivo" type="file" accept=".csv,text/csv" required></label>
+                  <button class="primary-button" type="submit">Importar insumos</button>
+                </form>
+              </div>
+              <p class="module-message" id="activosImportMessage" role="status" aria-live="polite"></p>
+              <div id="activosImportDetails" class="helper-text"></div>
+            </article>
             <div class="module-grid">
               <article class="panel-card module-card">
                 <div class="panel-heading"><div><p class="eyebrow">EQUIPAMIENTO</p><h2>Equipos</h2></div></div>
@@ -596,7 +620,7 @@
             </div>
           </section>
 
-        <section class="module-section" id="productos" aria-labelledby="productosTitle">
+        <section class="module-section view-section" data-view="productos" id="productos" aria-labelledby="productosTitle">
             <div class="module-heading">
               <div>
                 <p class="eyebrow">CATÁLOGO E INVENTARIO</p>
@@ -639,7 +663,7 @@
             </div>
           </section>
 
-          <section class="module-section py-4" id="finanzas" aria-labelledby="finanzasTitle">
+          <section class="module-section view-section py-4" data-view="finanzas" id="finanzas" aria-labelledby="finanzasTitle">
             <div class="module-heading d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
               <div>
                 <p class="eyebrow mb-1">TESORERÍA Y MEMBRESÍAS</p>
@@ -835,6 +859,8 @@
 <script src="js/finanzas/contratos_laborales.js"></script>
 
     <script src="js/finanzas.js"></script>
+    <script src="js/productos.js"></script>
+    <script src="js/activos-import.js"></script>
 
   </body>
 </html>

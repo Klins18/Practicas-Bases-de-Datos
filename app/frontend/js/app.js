@@ -337,12 +337,62 @@ document.querySelectorAll("[data-refresh]").forEach((button) => {
 });
 
 document.querySelectorAll(".app-nav .nav-link").forEach((link) => {
-  link.addEventListener("click", () => {
+  link.addEventListener("click", (event) => {
     cerrarMenu();
-    document.querySelectorAll(".app-nav .nav-link").forEach((item) => item.classList.remove("active"));
-    link.classList.add("active");
+    const href = link.getAttribute("href");
+    if (href === "index.html") {
+      event.preventDefault();
+      mostrarVista("inicio");
+      return;
+    }
+    if (href?.startsWith("#")) {
+      event.preventDefault();
+      mostrarVista(href.slice(1));
+    }
   });
 });
+
+const nombresVistas = {
+  inicio: "Inicio",
+  miembros: "Miembros",
+  agenda: "Agenda",
+  productos: "Productos",
+  finanzas: "Finanzas",
+  "finanzas-personal": "Empleados y contratos",
+  activos: "Activos"
+};
+
+function mostrarVista(nombre) {
+  if (!nombresVistas[nombre]) return;
+  document.querySelectorAll(".view-section").forEach((seccion) => {
+    seccion.classList.toggle("is-hidden", seccion.dataset.view !== nombre);
+  });
+  document.querySelectorAll(".app-nav .nav-link").forEach((enlace) => {
+    const activo = enlace.getAttribute("href") === `#${nombre}` ||
+      (nombre === "inicio" && enlace.getAttribute("href") === "index.html");
+    enlace.classList.toggle("active", activo);
+    if (activo) enlace.setAttribute("aria-current", "page");
+    else enlace.removeAttribute("aria-current");
+  });
+  const etiqueta = document.querySelector("#currentViewLabel");
+  if (etiqueta) etiqueta.textContent = nombresVistas[nombre];
+  if (location.hash !== `#${nombre}` && nombre !== "inicio") history.replaceState(null, "", `#${nombre}`);
+  if (nombre === "inicio" && location.hash) history.replaceState(null, "", location.pathname + location.search);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.querySelectorAll(".content-wrap a[href^='#']").forEach((enlace) => {
+  enlace.addEventListener("click", (event) => {
+    const destino = document.querySelector(enlace.getAttribute("href"));
+    const vista = destino?.dataset.view;
+    if (!vista) return;
+    event.preventDefault();
+    mostrarVista(vista);
+  });
+});
+
+const vistaInicial = location.hash.slice(1);
+mostrarVista(nombresVistas[vistaInicial] ? vistaInicial : "inicio");
 
 async function checkApiConnection() {
   const state = document.querySelector("#apiConnectionState");
